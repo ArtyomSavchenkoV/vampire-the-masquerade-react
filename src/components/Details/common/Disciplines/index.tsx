@@ -26,12 +26,20 @@ const Discipline = styled.div(`
 const DisciplineLevelRoot = styled(Card)<{ isNotMastered: boolean }>(
   ({ isNotMastered, theme }) => `
     width: 270px;
-    height: 360px;
+    height: 370px;
     overflow: auto;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    ${isNotMastered ? `opacity: .5; background-color: ${theme.palette.background};` : ""}
+    ${
+      isNotMastered
+        ? `
+          opacity: .5;
+          background-color: ${theme.palette.background};
+          border: 1px solid ${theme.palette.divider}
+        `
+        : ""
+    }
   `,
 );
 

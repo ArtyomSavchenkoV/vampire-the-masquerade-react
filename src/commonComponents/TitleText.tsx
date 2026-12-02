@@ -1,6 +1,8 @@
 import styled from "@emotion/styled";
+import { useGetElementFontSize } from "hooks/useGetElementFontSize";
 import { useOnElementResize } from "hooks/useOnElementResize";
 import { FC, HTMLAttributes, ReactNode, useRef, useState } from "react";
+import { withErrorBoundary } from "./hoc/withErrorBoundary";
 
 const Root = styled.div<{
   isSmallElement: boolean;
@@ -13,9 +15,16 @@ const Root = styled.div<{
     : {
         display: "grid",
         gridTemplateColumns:
-          gridTemplateColumnsOnNormal || "minmax(80px, 1fr) auto",
+          gridTemplateColumnsOnNormal || "minmax(5em, 1fr) 1fr",
       }),
 }));
+
+const Title = styled.div`
+  position: relative;
+  display: flex;
+  align-items: start;
+  padding-right: 0.7em;
+`;
 
 const Div = styled.div`
   position: relative;
@@ -34,34 +43,36 @@ const Line = styled.div`
 interface IProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   title: ReactNode;
   children?: ReactNode;
-  smallSize?: number;
+  smallSizeEm?: number;
   gridTemplateColumnsOnNormal?: string;
 }
-export const TitleText: FC<IProps> = ({
-  title,
-  children,
-  smallSize,
-  gridTemplateColumnsOnNormal,
-  ...props
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isSmallElement, setIsSmallElement] = useState(false);
-  useOnElementResize({
-    elementRef: ref,
-    onResize: (size) => setIsSmallElement(size.width < (smallSize || 200)),
-  });
-  return (
-    <Root
-      ref={ref}
-      gridTemplateColumnsOnNormal={gridTemplateColumnsOnNormal}
-      isSmallElement={isSmallElement}
-      {...props}
-    >
-      <Div>
-        {title}
-        {!isSmallElement && <Line />}
-      </Div>
-      <Div>{children}</Div>
-    </Root>
-  );
-};
+export const TitleText: FC<IProps> = withErrorBoundary(
+  ({ title, children, smallSizeEm, gridTemplateColumnsOnNormal, ...props }) => {
+    const [isSmallElement, setIsSmallElement] = useState(false);
+    const ref = useRef<HTMLDivElement>(null);
+    const getElementFontSize = useGetElementFontSize(ref);
+    useOnElementResize({
+      elementRef: ref,
+      onResize: (size) => {
+        setIsSmallElement(
+          size.width < (smallSizeEm ?? 12) * getElementFontSize(),
+        );
+      },
+    });
+
+    return (
+      <Root
+        ref={ref}
+        gridTemplateColumnsOnNormal={gridTemplateColumnsOnNormal}
+        isSmallElement={isSmallElement}
+        {...props}
+      >
+        <Title>
+          {title}
+          {!isSmallElement && <Line />}
+        </Title>
+        <Div>{children}</Div>
+      </Root>
+    );
+  },
+);

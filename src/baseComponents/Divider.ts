@@ -5,4 +5,5 @@ export const Divider = styled.div`
   height: 1px;
   background: ${({ theme }) => theme.palette.divider};
   margin: calc((1em - 1px) / 2) 0;
+  flex: none;
 `;

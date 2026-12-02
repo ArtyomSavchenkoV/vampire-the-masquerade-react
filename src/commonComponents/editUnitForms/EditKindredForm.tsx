@@ -40,7 +40,7 @@ import useTranslate from "services/translate/useTranslate";
 import { getDefinedEntries } from "utils/object/getDefinedEntries";
 import { ChangeClan } from "./common/ChangeClan";
 import { WithoutBorderSelect } from "commonComponents/WithoutBorderSelect";
-import { NameTitleText } from "commonComponents/NameTitleText";
+import { NameTitleText } from "./common/NameTitleText";
 import { NameInput } from "./common/NameInput";
 import { getHealthLevelTranslateKey } from "domain/Health";
 import { MAX_HEALTH } from "data/kindredHealthLevels";

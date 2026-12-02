@@ -3,6 +3,7 @@ import { Checkbox } from "baseComponents/Checkbox";
 import styled from "@emotion/styled";
 import { useOnElementResize } from "hooks/useOnElementResize";
 import { chunkArray } from "utils/array/chunkArray";
+import { useGetElementFontSize } from "hooks/useGetElementFontSize";
 
 const TEN_ELEMS = 10;
 const FIVE_ELEMS = 5;
@@ -23,18 +24,14 @@ const Row = styled.div<{ align: "left" | "center" | "right" }>(
 );
 
 const DefaultStyledCheckbox = styled(Checkbox)`
-  font-size: 16px;
-  height: 18px;
-  width: 18px;
+  padding: 1px;
 `;
 export function createStyledCheckbox<T extends React.ComponentType<any>>(
   Component: T,
 ) {
   // Поэксперементировать, это не должно создавать бесконечно стили при каждом запуске
   return styled(Component)`
-    font-size: 16px;
-    height: 18px;
-    width: 18px;
+    padding: 1px;
   `;
 }
 
@@ -59,9 +56,13 @@ export const NumberCheckboxesInput: FC<TProps> = ({
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isSmallElement, setIsSmallElement] = useState(false);
+  const getElementFontSize = useGetElementFontSize(ref);
   useOnElementResize({
     elementRef: ref,
-    onResize: (size) => setIsSmallElement(size.width < 18 * TEN_ELEMS + 2),
+    onResize: (size) => {
+      const fontSize = getElementFontSize();
+      setIsSmallElement(size.width < (fontSize + 2) * TEN_ELEMS + 2);
+    },
   });
 
   const arr = useMemo(

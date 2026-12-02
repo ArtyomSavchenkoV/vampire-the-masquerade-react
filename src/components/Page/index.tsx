@@ -6,6 +6,8 @@ import { SceneUnitsList } from "components/SceneUnitsList";
 import { Details } from "components/Details";
 
 const PageRoot = styled.div`
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -13,11 +15,14 @@ const PageRoot = styled.div`
 
 const HeaderRoot = styled(Header)`
   flex: none;
+  padding: 8px;
+  background-color: ${({ theme }) => theme.palette.surface};
 `;
 
 const ContentRoot = styled.div`
   flex: 1;
   overflow: auto;
+  padding: 8px;
 `;
 
 interface TProps extends HTMLAttributes<HTMLDivElement> {}

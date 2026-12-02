@@ -18,7 +18,7 @@ import {
   mentalStabilityLevels,
 } from "domain/MentalStability";
 import { Input } from "baseComponents/Input";
-import { NameTitleText } from "commonComponents/NameTitleText";
+import { NameTitleText } from "./common/NameTitleText";
 import { TitleText } from "./common/TitleText";
 import { NameInput } from "./common/NameInput";
 import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
