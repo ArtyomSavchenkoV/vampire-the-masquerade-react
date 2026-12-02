@@ -12,7 +12,7 @@ export const ErrorBoundary = ({ children }: ErrorBoundaryProps) => {
   if (error) {
     return (
       <ErrorIndicator>
-        <p>Произошла критическая ошибка: {error.message}</p>
+        Произошла критическая ошибка: {error.message}
       </ErrorIndicator>
     );
   }

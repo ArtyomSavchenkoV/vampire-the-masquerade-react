@@ -9,7 +9,7 @@ import {
 import { FC, HTMLAttributes } from "react";
 import useTranslate from "services/translate/useTranslate";
 import { CreatureLayout } from "./common/CreatureLayout";
-import { NameTitleText } from "commonComponents/NameTitleText";
+import { NameTitleText } from "./common/NameTitleText";
 import { NameInput } from "./common/NameInput";
 import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
 import { PartialObjectEditor } from "./common/PartialObjectEditor";

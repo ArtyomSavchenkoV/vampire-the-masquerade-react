@@ -4,6 +4,7 @@ import {
   HealthLevelName,
   Wounds as TWounds,
 } from "domain/Health";
+import { useGetElementFontSize } from "hooks/useGetElementFontSize";
 import { useOnElementResize } from "hooks/useOnElementResize";
 import { AggravatedIcon } from "icons/AggravatedIcon";
 import { BashingIcon } from "icons/BashingIcon";
@@ -14,11 +15,12 @@ import { chunkArray } from "utils/array/chunkArray";
 
 const TEN_ELEMS = 10;
 const FIVE_ELEMS = 5;
+const GAP = 4;
 
 const Root = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: ${GAP}px;
   width: 100%;
   font-size: 1.33em;
 `;
@@ -26,7 +28,7 @@ const Root = styled.div`
 const Row = styled.div<{ align: "left" | "center" | "right" }>(
   ({ align }) => `
   display: flex;
-  gap: 4px;
+  gap: ${GAP}px;
   justify-content: ${align};
 `,
 );
@@ -49,11 +51,14 @@ export const Wounds: FC<TProps> = ({
   ...props
 }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const getElementFontSize = useGetElementFontSize(ref);
   const [isSmallElement, setIsSmallElement] = useState(false);
   useOnElementResize({
     elementRef: ref,
     onResize: (size) =>
-      setIsSmallElement(size.width < 21.5 * TEN_ELEMS + 4 * (TEN_ELEMS - 1)),
+      setIsSmallElement(
+        size.width < getElementFontSize() * TEN_ELEMS + GAP * (TEN_ELEMS - 1),
+      ),
   });
 
   const woundsLevels = healthLevels

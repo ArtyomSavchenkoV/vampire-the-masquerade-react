@@ -6,8 +6,8 @@ export const TitleText: FC<IProps> = ({ ...props }) => {
   return (
     <BaseTitleText
       {...props}
-      gridTemplateColumnsOnNormal="1fr 125px"
-      smallSize={240}
+      gridTemplateColumnsOnNormal="1fr 7.5em"
+      smallSizeEm={15}
     />
   );
 };

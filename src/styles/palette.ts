@@ -48,7 +48,7 @@ export const darkPalette: TPalette = {
   red: "#f30",
   green: "#3f0",
   orange: "orange",
-  sky: "#2d487d",
+  sky: "#352d7d",
   sapphire: "#009ed9",
 
   shift: "#ffffff",

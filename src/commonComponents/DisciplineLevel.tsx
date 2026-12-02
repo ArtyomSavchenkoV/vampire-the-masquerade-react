@@ -53,14 +53,16 @@ const StyledTabs = styled(Tabs)`
   font-size: 0.8em;
 `;
 
-const Description = styled(Text)(({theme}) => `
+const Description = styled(Text)(
+  ({ theme }) => `
   border: 1px dashed ${theme.palette.divider};
   border-radius: 4px;
   padding: 4px;
   font-size: .8em;
   overflow: auto;
-  min-height: 60px;
-`);
+  min-height: 50px;
+`,
+);
 
 export const DisciplineLevel = withErrorBoundary(
   <TName extends DisciplineName, TLevel extends TDisciplineLevel>({
@@ -252,6 +254,7 @@ export const DisciplineLevel = withErrorBoundary(
           )}
 
         {/* Описание */}
+        <Divider />
         <Description>
           {disciplineLevelVariant.descriptionExtrasData
             ? translateRich(
