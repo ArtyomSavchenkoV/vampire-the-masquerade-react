@@ -10,6 +10,7 @@ import styled from "@emotion/styled";
 import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
 import { joinStrings } from "utils/string/joinStrings";
 import { NumberCheckboxesInput } from "commonComponents/NumberCheckboxesInput";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
 const Input = styled(NullablePositiveNumberInput)`
   display: inline;
@@ -24,10 +25,9 @@ interface TProps extends ComponentProps<typeof Button> {
   unitId: string;
 }
 
-export const EditInitiative: FC<TProps> = ({ unitId, onClick, ...props }) => {
+export const EditInitiative: FC<TProps> = withErrorBoundary(({ unitId, onClick, ...props }) => {
   const { translate } = useTranslate();
-  const { name, player, commonDiceBonus, dexterity, wits } =
-    useEditIniciativeSelector(unitId);
+  const { name, player, commonDiceBonus, dexterity, wits } = useEditIniciativeSelector(unitId);
   const { setInitiative } = useActions();
   const [open, setOpen] = useState(false);
   const [newInitiative, setNewInitiative] = useState<number | null>(null);
@@ -55,7 +55,7 @@ export const EditInitiative: FC<TProps> = ({ unitId, onClick, ...props }) => {
           title={joinStrings(
             " ",
             translate("editInitiative.title"),
-            name ? name : null,
+            name || null,
             player ? `(${player})` : null,
           )}
           onConfirm={() => {
@@ -113,4 +113,4 @@ export const EditInitiative: FC<TProps> = ({ unitId, onClick, ...props }) => {
       </Dialog>
     </>
   );
-};
+});

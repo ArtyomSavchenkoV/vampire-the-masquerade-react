@@ -34,16 +34,16 @@ export const useKindredRowSelector = (id: string) => {
   const selectedUnitId = useStore((s) => s.selectedUnitId);
   const sceneUnits = useStore((s) => s.sceneUnits);
 
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
   if (!calculatedKindred) {
-    throw new Error("useKindredRowSelector return null");
+    throw new Error("selector error: data is null");
   }
 
   const isSelected = selectedUnitId === id;
-  const initiative =
-    sceneUnits.find((scene) => scene.id === id)?.initiative ?? null;
-  const isIncapacitated = getKinderedHealthLevel(
-    calculatedKindred.bodyWounds,
-  ).isIncapacitated;
+  const initiative = sceneUnits.find((scene) => scene.id === id)?.initiative ?? null;
+  const isIncapacitated = getKinderedHealthLevel(calculatedKindred.bodyWounds).isIncapacitated;
   const name = calculatedKindred.name;
   const player = calculatedKindred.player;
   const role = calculatedKindred.role;
@@ -88,16 +88,16 @@ export const useGhoulRowSelector = (id: string) => {
   const selectedUnitId = useStore((s) => s.selectedUnitId);
   const sceneUnits = useStore((s) => s.sceneUnits);
 
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
   if (!calculatedGhoul) {
-    throw new Error("useGhoulRowSelector return null");
+    throw new Error("selector error: data is null");
   }
 
   const isSelected = selectedUnitId === id;
-  const initiative =
-    sceneUnits.find((scene) => scene.id === id)?.initiative ?? null;
-  const isIncapacitated = getGhoulHealthLevel(
-    calculatedGhoul.bodyWounds,
-  ).isIncapacitated;
+  const initiative = sceneUnits.find((scene) => scene.id === id)?.initiative ?? null;
+  const isIncapacitated = getGhoulHealthLevel(calculatedGhoul.bodyWounds).isIncapacitated;
   const name = calculatedGhoul.name;
   const player = calculatedGhoul.player;
   const role = calculatedGhoul.role;
@@ -139,13 +139,15 @@ export const useHumanRowSelector = (id: string) => {
   const selectedUnitId = useStore((s) => s.selectedUnitId);
   const sceneUnits = useStore((s) => s.sceneUnits);
 
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
   if (!calculatedHuman) {
-    throw new Error("useHumanRowSelector return null");
+    throw new Error("selector error: data is null");
   }
 
   const isSelected = selectedUnitId === id;
-  const initiative =
-    sceneUnits.find((scene) => scene.id === id)?.initiative ?? null;
+  const initiative = sceneUnits.find((scene) => scene.id === id)?.initiative ?? null;
   const isIncapacitated = getHumanHealthLevel(
     calculatedHuman.healthLevels,
     calculatedHuman.bodyWounds,
@@ -191,13 +193,15 @@ export const useCreatureRowSelector = (id: string) => {
   const selectedUnitId = useStore((s) => s.selectedUnitId);
   const sceneUnits = useStore((s) => s.sceneUnits);
 
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
   if (!calculatedCreature) {
-    throw new Error("useCreatureRowSelector return null");
+    throw new Error("selector error: data is null");
   }
 
   const isSelected = selectedUnitId === id;
-  const initiative =
-    sceneUnits.find((scene) => scene.id === id)?.initiative ?? null;
+  const initiative = sceneUnits.find((scene) => scene.id === id)?.initiative ?? null;
   const isIncapacitated = getCreatureHealthLevel(
     calculatedCreature.healthLevels,
     calculatedCreature.bodyWounds,

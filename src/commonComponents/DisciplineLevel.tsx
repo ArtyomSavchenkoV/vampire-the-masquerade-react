@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 import { Tab } from "baseComponents/Tab";
-import { withErrorBoundary } from "commonComponents/hoc/withErrorBoundary";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 import { Modifiers } from "commonComponents/Modifiers";
 import {
   DisciplineLevel as TDisciplineLevel,

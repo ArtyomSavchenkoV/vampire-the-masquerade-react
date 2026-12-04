@@ -1,15 +1,15 @@
 import { useMemo } from "react";
-import {
-  useCalculatedCreatureSelector,
-  useUnitSelector,
-} from "store/selectors";
+import { useCalculatedCreatureSelector, useUnitSelector } from "store/selectors";
 
 export const useMainInfoSelector = (unitId: string) => {
   const unit = useUnitSelector(unitId);
   const calculatedCreature = useCalculatedCreatureSelector(unitId);
 
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
   if (!calculatedCreature) {
-    throw new Error("useCalculatedCreatureSelector return null");
+    throw new Error("selector error: data is null");
   }
 
   const notes = unit.notes;
@@ -30,14 +30,6 @@ export const useMainInfoSelector = (unitId: string) => {
       willpower,
       maxWillpower,
     }),
-    [
-      notes,
-      role,
-      animalSpecies,
-      bodyWounds,
-      healthLevels,
-      willpower,
-      maxWillpower,
-    ],
+    [notes, role, animalSpecies, bodyWounds, healthLevels, willpower, maxWillpower],
   );
 };

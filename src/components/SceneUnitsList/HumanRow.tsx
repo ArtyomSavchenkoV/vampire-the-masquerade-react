@@ -7,7 +7,7 @@ import { StyledRow } from "commonComponents/StyledRow";
 import { EditInitiative } from "components/EditInitiative";
 import { ButtonsTd } from "commonComponents/ButtonsTd";
 import { UnitActions } from "components/UnitActions";
-import { withErrorBoundary } from "commonComponents/hoc/withErrorBoundary";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 import { UnitsListDescription } from "commonComponents/UnitsListDescription";
 
 interface TProps {

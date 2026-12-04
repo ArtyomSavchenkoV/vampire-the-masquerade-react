@@ -14,7 +14,7 @@ import { DamageUnit } from "components/DamageUnit";
 import { Divider } from "baseComponents/Divider";
 import { Wounds } from "../common/Wounds";
 import { ghoulHealthLevels } from "data/ghoulHealthLevels";
-import { withErrorBoundary } from "commonComponents/hoc/withErrorBoundary";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
 interface TProps {
   unitId: string;

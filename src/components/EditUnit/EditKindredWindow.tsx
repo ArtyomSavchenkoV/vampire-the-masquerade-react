@@ -3,38 +3,29 @@ import { DialogWindow } from "baseComponents/DialogWindow";
 import { ComponentProps, FC, memo, useState } from "react";
 import useTranslate from "services/translate/useTranslate";
 import { EditKindredForm } from "commonComponents/editUnitForms/EditKindredForm";
-import { useActions, useKindredSelector } from "store/selectors";
+import { useActions } from "store/selectors";
 import { clanes } from "data/clanes";
 import { initialKindred } from "data/initialKindred";
 import { ClanName } from "domain/Clan";
 import { Kindred } from "domain/kindred/Kindred";
+import { useEditKindredWindowSelector } from "./selectors";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
-const INITIAL_CLAN: ClanName = "Gangrel";
-
-interface TProps extends Omit<
-  ComponentProps<typeof Button>,
-  "onClick" | "children"
-> {
+interface TProps extends Omit<ComponentProps<typeof Button>, "onClick" | "children"> {
   kindredId: string;
   onClose: () => void;
   onSuccess: () => void;
 }
 
-export const EditKindredWindow: FC<TProps> = memo(
-  ({ kindredId, onClose, onSuccess }) => {
+export const EditKindredWindow: FC<TProps> = withErrorBoundary(
+  memo(({ kindredId, onClose, onSuccess }) => {
     const { translate } = useTranslate();
 
     const { editKindred } = useActions();
-    const selectedKindred = useKindredSelector(kindredId);
-    const kindred = selectedKindred
-      ? selectedKindred
-      : {
-          ...initialKindred,
-          clan: clanes[INITIAL_CLAN],
-        };
+    const data = useEditKindredWindowSelector(kindredId);
 
     // Данные форм
-    const [kindredForm, setKindredForm] = useState<Kindred>(kindred);
+    const [kindredForm, setKindredForm] = useState<Kindred>(data.unit);
 
     const changeClanHandler = (clanName: ClanName) => {
       setKindredForm({
@@ -52,11 +43,11 @@ export const EditKindredWindow: FC<TProps> = memo(
           onSuccess();
         }}
         onCancel={() => {
-          setKindredForm(kindred);
+          setKindredForm(data.unit);
           onClose();
         }}
         onClose={() => {
-          setKindredForm(kindred);
+          setKindredForm(data.unit);
           onClose();
         }}
       >
@@ -67,5 +58,5 @@ export const EditKindredWindow: FC<TProps> = memo(
         />
       </DialogWindow>
     );
-  },
+  }),
 );

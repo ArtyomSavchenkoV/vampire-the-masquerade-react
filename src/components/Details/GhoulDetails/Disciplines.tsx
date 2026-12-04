@@ -1,12 +1,13 @@
 import { FC } from "react";
 import { useDisciplinesSelector } from "./selectors";
 import { Disciplines as CommonDisciplines } from "../common/Disciplines";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
 interface TProps {
   unitId: string;
 }
 
-export const Disciplines: FC<TProps> = ({ unitId }) => {
+export const Disciplines: FC<TProps> = withErrorBoundary(({ unitId }) => {
   const data = useDisciplinesSelector(unitId);
   return (
     <CommonDisciplines
@@ -14,4 +15,4 @@ export const Disciplines: FC<TProps> = ({ unitId }) => {
       acquiredDisciplines={data.acquiredDisciplines}
     />
   );
-};
+});

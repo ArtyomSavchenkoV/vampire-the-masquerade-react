@@ -17,7 +17,7 @@ import { DamageUnit } from "components/DamageUnit";
 import { TorporAwakeningUnit } from "components/TorporAwakeningUnit";
 import { Divider } from "baseComponents/Divider";
 import { Wounds } from "../common/Wounds";
-import { withErrorBoundary } from "commonComponents/hoc/withErrorBoundary";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 import { Text } from "baseComponents/Text";
 
 const ClanCurse = styled(Text)({

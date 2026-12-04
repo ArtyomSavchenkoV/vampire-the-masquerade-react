@@ -4,19 +4,25 @@ import { useCalculatedKindredSelector, useUnitSelector } from "store/selectors";
 
 export const useTorporAwakeningUnitSelector = (unitId: string) => {
   const unitMeta = useUnitSelector(unitId);
-  const name = unitMeta?.unit.name;
-  const player = unitMeta?.unit.player;
-
   const calculatedKindred = useCalculatedKindredSelector(unitId);
+
+  if (!unitMeta) {
+    throw new Error("selector error: data is null");
+  }
+  if (!calculatedKindred) {
+    throw new Error("selector error: data is null");
+  }
+
+  const name = unitMeta.unit.name;
+  const player = unitMeta.unit.player;
+  const healthLevel = getKinderedHealthLevel(calculatedKindred.bodyWounds);
 
   return useMemo(
     () => ({
       name,
       player,
-      healthLevel: calculatedKindred?.bodyWounds
-        ? getKinderedHealthLevel(calculatedKindred.bodyWounds)
-        : null,
+      healthLevel,
     }),
-    [name, player, calculatedKindred?.bodyWounds],
+    [name, player, healthLevel],
   );
 };

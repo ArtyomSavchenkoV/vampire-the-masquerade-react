@@ -47,6 +47,7 @@
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/react-document-title": "^2.0.10",
-    "@types/uuid": "^10.0.0"
+    "@types/uuid": "^10.0.0",
+    "prettier": "^3.10.2"
   }
 }

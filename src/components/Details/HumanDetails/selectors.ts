@@ -5,8 +5,11 @@ export const useMainInfoSelector = (unitId: string) => {
   const unit = useUnitSelector(unitId);
   const calculateHuman = useCalculatedHumanSelector(unitId);
 
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
   if (!calculateHuman) {
-    throw new Error("useCalculatedHumanSelector return null");
+    throw new Error("selector error: data is null");
   }
 
   const notes = unit.notes;

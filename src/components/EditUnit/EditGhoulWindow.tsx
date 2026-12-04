@@ -3,28 +3,26 @@ import { DialogWindow } from "baseComponents/DialogWindow";
 import { ComponentProps, FC, memo, useState } from "react";
 import useTranslate from "services/translate/useTranslate";
 import { EditGhoulForm } from "commonComponents/editUnitForms/EditGhoulForm";
-import { useActions, useGhoulSelector } from "store/selectors";
-import { initialGhoul } from "data/initialGhoul";
+import { useActions } from "store/selectors";
 import { Ghoul } from "domain/ghoul/Ghoul";
+import { useEditGhoulWindowSelector } from "./selectors";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
-interface TProps extends Omit<
-  ComponentProps<typeof Button>,
-  "onClick" | "children"
-> {
+interface TProps extends Omit<ComponentProps<typeof Button>, "onClick" | "children"> {
   ghoulId: string;
   onClose: () => void;
   onSuccess: () => void;
 }
 
-export const EditGhoulWindow: FC<TProps> = memo(
-  ({ ghoulId, onClose, onSuccess }) => {
+export const EditGhoulWindow: FC<TProps> = withErrorBoundary(
+  memo(({ ghoulId, onClose, onSuccess }) => {
     const { translate } = useTranslate();
 
     const { editGhoul } = useActions();
-    const ghoul = useGhoulSelector(ghoulId) || initialGhoul;
+    const data = useEditGhoulWindowSelector(ghoulId);
 
     // Данные форм
-    const [form, setForm] = useState<Ghoul>(ghoul);
+    const [form, setForm] = useState<Ghoul>(data.unit);
 
     return (
       <DialogWindow
@@ -35,16 +33,16 @@ export const EditGhoulWindow: FC<TProps> = memo(
           onSuccess();
         }}
         onCancel={() => {
-          setForm(ghoul);
+          setForm(data.unit);
           onClose();
         }}
         onClose={() => {
-          setForm(ghoul);
+          setForm(data.unit);
           onClose();
         }}
       >
         <EditGhoulForm ghoul={form} onChange={setForm} />
       </DialogWindow>
     );
-  },
+  }),
 );

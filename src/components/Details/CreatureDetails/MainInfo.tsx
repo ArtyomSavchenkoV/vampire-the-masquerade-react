@@ -12,7 +12,7 @@ import { joinStrings } from "utils/string/joinStrings";
 import { HealUnit } from "components/HealUnit";
 import { DamageUnit } from "components/DamageUnit";
 import { Wounds } from "../common/Wounds";
-import { withErrorBoundary } from "commonComponents/hoc/withErrorBoundary";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
 interface TProps {
   unitId: string;

@@ -3,20 +3,28 @@ import { useCalculatedUnitSelector, useUnitSelector } from "store/selectors";
 
 export const useEditIniciativeSelector = (unitId: string) => {
   const unit = useUnitSelector(unitId);
-  const name = unit?.unit.name;
-  const player = unit?.unit.player;
-
   const calculatedUnit = useCalculatedUnitSelector(unitId);
 
-  const memoizedValue = useMemo(() => {
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
+  if (!calculatedUnit) {
+    throw new Error("selector error: data is null");
+  }
+
+  const name = unit.unit.name;
+  const player = unit.unit.player;
+  const dexterity = calculatedUnit.attributes.dexterity ?? 0;
+  const wits = calculatedUnit.attributes.wits ?? 0;
+  const commonDiceBonus = calculatedUnit.commonDiceBonus ?? 0;
+
+  return useMemo(() => {
     return {
       name,
       player,
-      dexterity: calculatedUnit?.attributes?.dexterity ?? 0,
-      wits: calculatedUnit?.attributes?.wits ?? 0,
-      commonDiceBonus: calculatedUnit?.commonDiceBonus ?? 0,
+      dexterity,
+      wits,
+      commonDiceBonus,
     };
-  }, [name, player, calculatedUnit]);
-
-  return memoizedValue;
+  }, [name, player, dexterity, wits, commonDiceBonus]);
 };

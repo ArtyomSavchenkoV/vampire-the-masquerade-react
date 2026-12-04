@@ -18,8 +18,7 @@ export const useUnitsSelector = () => useStore((state) => state.units);
 /**
  * Получить фильтры списка всех юнитов
  */
-export const useUnitsFilterSelector = () =>
-  useStore((state) => state.unitsFilter);
+export const useUnitsFilterSelector = () => useStore((state) => state.unitsFilter);
 
 /**
  * Получить отфильтрованный список всех юнитов
@@ -34,26 +33,24 @@ export const useFilteredUnitsSelector = () => {
       }
       return filter.clans.includes(unit.unit.clan.clanName);
     })
-    .map(({ key: id, value: unit }) => ({ id, unit }));
+    .map(({ key: id, value: unitEntry }) => ({ id, unitEntry }));
 };
 
 /**
  * Получить список ID юнитов сцены
  */
-export const useSceneUnitsSelector = () =>
-  useStore((state) => state.sceneUnits);
+export const useSceneUnitsSelector = () => useStore((state) => state.sceneUnits);
 
 /**
  * Получить ID выбранного юнита
  */
-export const useSelectedUnitIdSelector = () =>
-  useStore((state) => state.selectedUnitId);
+export const useSelectedUnitIdSelector = () => useStore((state) => state.selectedUnitId);
 
 /**
  * Получает сырые данные юнита по ID из стора.
  * Возвращает null, если юнит не найден.
  */
-export const useUnitSelector = (unitId: string) =>
+export const useUnitSelector = (unitId: string): CommonUnitEntry | null =>
   useStore((state) => state.units[unitId] ?? null);
 
 /**
@@ -137,10 +134,7 @@ export const useCreatureSelector = (unitId: string) => {
 export const useCalculatedCreatureSelector = (unitId: string) => {
   const creature = useCreatureSelector(unitId);
 
-  return useMemo(
-    () => (creature ? calculateCreature(creature) : null),
-    [creature],
-  );
+  return useMemo(() => (creature ? calculateCreature(creature) : null), [creature]);
 };
 
 /**
@@ -151,12 +145,7 @@ export const useCalculatedUnitSelector = (unitId: string) => {
   const calculatedHuman = useCalculatedHumanSelector(unitId);
   const calculatedCreature = useCalculatedCreatureSelector(unitId);
   const calculatedGhoul = useCalculatedGhoulSelector(unitId);
-  return (
-    calculatedKindred ||
-    calculatedHuman ||
-    calculatedCreature ||
-    calculatedGhoul
-  );
+  return calculatedKindred || calculatedHuman || calculatedCreature || calculatedGhoul;
 };
 
 /**

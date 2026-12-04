@@ -15,10 +15,14 @@ export const useAllUnitsSelector = () => {
   return useMemo(
     () =>
       units
-        .sort(({ unit }) => (unit.unit.player?.trim() ? -1 : 1))
-        .map(({ id, unit }) => ({
-          id,
-          type: unit.type,
+        .map((element) => ({
+          element,
+          hasPlayer: !!element.unitEntry.unit.player?.trim(),
+        }))
+        .sort((a, b) => Number(b.hasPlayer) - Number(a.hasPlayer))
+        .map(({ element }) => ({
+          id: element.id,
+          type: element.unitEntry.type,
         })),
     [units],
   );
@@ -30,8 +34,11 @@ export const useKindredRowSelector = (id: string) => {
   const selectedUnitId = useStore((s) => s.selectedUnitId);
   const sceneUnits = useStore((s) => s.sceneUnits);
 
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
   if (!calculatedKindred) {
-    throw new Error("useKindredRowSelector return null");
+    throw new Error("selector error: data is null");
   }
 
   const isSelected = selectedUnitId === id;
@@ -78,8 +85,11 @@ export const useGhoulRowSelector = (id: string) => {
   const selectedUnitId = useStore((s) => s.selectedUnitId);
   const sceneUnits = useStore((s) => s.sceneUnits);
 
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
   if (!calculatedGhoul) {
-    throw new Error("calculatedGhoul return null");
+    throw new Error("selector error: data is null");
   }
 
   const isSelected = selectedUnitId === id;
@@ -104,17 +114,7 @@ export const useGhoulRowSelector = (id: string) => {
       bodyWounds,
       notes,
     };
-  }, [
-    isSelected,
-    isOnScene,
-    name,
-    player,
-    role,
-    willpower,
-    bloodPool,
-    bodyWounds,
-    notes,
-  ]);
+  }, [isSelected, isOnScene, name, player, role, willpower, bloodPool, bodyWounds, notes]);
 };
 
 export const useHumanRowSelector = (id: string) => {
@@ -123,8 +123,11 @@ export const useHumanRowSelector = (id: string) => {
   const selectedUnitId = useStore((s) => s.selectedUnitId);
   const sceneUnits = useStore((s) => s.sceneUnits);
 
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
   if (!calculatedHuman) {
-    throw new Error("calculatedHuman return null");
+    throw new Error("selector error: data is null");
   }
 
   const isSelected = selectedUnitId === id;
@@ -149,17 +152,7 @@ export const useHumanRowSelector = (id: string) => {
       maxHealth,
       notes,
     };
-  }, [
-    isSelected,
-    isOnScene,
-    name,
-    player,
-    role,
-    willpower,
-    bodyWounds,
-    maxHealth,
-    notes,
-  ]);
+  }, [isSelected, isOnScene, name, player, role, willpower, bodyWounds, maxHealth, notes]);
 };
 
 export const useCreatureRowSelector = (id: string) => {
@@ -168,8 +161,11 @@ export const useCreatureRowSelector = (id: string) => {
   const selectedUnitId = useStore((s) => s.selectedUnitId);
   const sceneUnits = useStore((s) => s.sceneUnits);
 
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
   if (!calculatedCreature) {
-    throw new Error("calculatedCreature return null");
+    throw new Error("selector error: data is null");
   }
 
   const isSelected = selectedUnitId === id;

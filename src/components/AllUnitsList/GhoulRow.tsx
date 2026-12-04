@@ -8,7 +8,7 @@ import { MAX_HEALTH } from "data/ghoulHealthLevels";
 import { ButtonsTd } from "commonComponents/ButtonsTd";
 import { Checkbox } from "baseComponents/Checkbox";
 import { UnitActions } from "components/UnitActions";
-import { withErrorBoundary } from "commonComponents/hoc/withErrorBoundary";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 import { UnitsListDescription } from "commonComponents/UnitsListDescription";
 
 interface TProps {
