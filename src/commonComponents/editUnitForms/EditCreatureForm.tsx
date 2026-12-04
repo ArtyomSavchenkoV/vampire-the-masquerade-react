@@ -11,10 +11,10 @@ import useTranslate from "services/translate/useTranslate";
 import { CreatureLayout } from "./common/CreatureLayout";
 import { NameTitleText } from "./common/NameTitleText";
 import { NameInput } from "./common/NameInput";
-import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
+import { CardSectionTitle } from "baseComponents/CardSectionTitle";
 import { PartialObjectEditor } from "./common/PartialObjectEditor";
 import { TitleText } from "./common/TitleText";
-import { WithoutBorderSelect } from "commonComponents/WithoutBorderSelect";
+import { WithoutBorderSelect } from "baseComponents/WithoutBorderSelect";
 import { Select } from "baseComponents/Select";
 import { willpowerLevels } from "domain/Willpower";
 import { ArrayEditor } from "./common/ArrayEditor";
@@ -24,7 +24,7 @@ import { EditHealthLevels } from "./common/EditHealthLevels";
 import { getCreatureHealthLevel } from "domain/creature/Health";
 import { Info } from "./common/Info";
 import { completeHealthEvents } from "domain/creature/ResourcesHistory";
-import { NumberCheckboxesInput } from "commonComponents/NumberCheckboxesInput";
+import { NumberCheckboxesInput } from "baseComponents/NumberCheckboxesInput";
 import { Input } from "baseComponents/Input";
 
 interface TProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
@@ -32,17 +32,10 @@ interface TProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   onChange: (creature: Creature) => void;
 }
 
-export const EditCreatureForm: FC<TProps> = ({
-  creature,
-  onChange,
-  ...props
-}) => {
+export const EditCreatureForm: FC<TProps> = ({ creature, onChange, ...props }) => {
   const { translate } = useTranslate();
 
-  const mentalStabilityHandler = (
-    name: MentalStability,
-    value: MentalStabilityLevel,
-  ) => {
+  const mentalStabilityHandler = (name: MentalStability, value: MentalStabilityLevel) => {
     onChange({
       ...creature,
       mentalStability: { ...creature.mentalStability, [name]: value },
@@ -74,9 +67,7 @@ export const EditCreatureForm: FC<TProps> = ({
         <NameTitleText title={translate("fields.player")}>
           <NameInput
             value={creature.player ?? ""}
-            onChange={(ev) =>
-              onChange({ ...creature, player: ev.target.value || null })
-            }
+            onChange={(ev) => onChange({ ...creature, player: ev.target.value || null })}
           />
         </NameTitleText>
       }
@@ -98,9 +89,7 @@ export const EditCreatureForm: FC<TProps> = ({
           <TitleText title={translate("fields.role")}>
             <Input
               value={creature.role}
-              onChange={(ev) =>
-                onChange({ ...creature, role: ev.target.value })
-              }
+              onChange={(ev) => onChange({ ...creature, role: ev.target.value })}
             />
           </TitleText>
         </>
@@ -108,9 +97,7 @@ export const EditCreatureForm: FC<TProps> = ({
       attributes={
         <>
           {/* Характеристики */}
-          <DetailsSectionTitle>
-            {translate("fields.attributes")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("fields.attributes")}</CardSectionTitle>
           <PartialObjectEditor
             object={creature.attributes}
             onChange={(attributes) => onChange({ ...creature, attributes })}
@@ -129,9 +116,7 @@ export const EditCreatureForm: FC<TProps> = ({
       abilities={
         <>
           {/* Способности */}
-          <DetailsSectionTitle>
-            {translate("fields.abilities")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("fields.abilities")}</CardSectionTitle>
           <PartialObjectEditor
             object={creature.abilities}
             onChange={(abilities) => onChange({ ...creature, abilities })}
@@ -150,9 +135,7 @@ export const EditCreatureForm: FC<TProps> = ({
       mentalStability={
         <>
           {/* Добродетели */}
-          <DetailsSectionTitle>
-            {translate("createUnit.mentalStability")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.mentalStability")}</CardSectionTitle>
           {/* Совесть/решимость" */}
           <TitleText title={translate("mentalStability.morality")}>
             <WithoutBorderSelect
@@ -191,9 +174,7 @@ export const EditCreatureForm: FC<TProps> = ({
       willpower={
         <>
           {/* Воля */}
-          <DetailsSectionTitle>
-            {translate("fields.willpower")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("fields.willpower")}</CardSectionTitle>
           <NumberCheckboxesInput
             value={creature.willpower}
             max={creature.maxWillpower}
@@ -208,10 +189,7 @@ export const EditCreatureForm: FC<TProps> = ({
                 onChange({
                   ...creature,
                   maxWillpower,
-                  willpower:
-                    creature.willpower > maxWillpower
-                      ? maxWillpower
-                      : creature.willpower,
+                  willpower: creature.willpower > maxWillpower ? maxWillpower : creature.willpower,
                 })
               }
             />
@@ -221,9 +199,9 @@ export const EditCreatureForm: FC<TProps> = ({
       health={
         <>
           {/* Здоровье */}
-          <DetailsSectionTitle>
+          <CardSectionTitle>
             {`${translate("createUnit.health")}: ${MAX_HEALTH - bodyWounds.length}/${MAX_HEALTH}`}
-          </DetailsSectionTitle>
+          </CardSectionTitle>
           {/* Уровень здоровья */}
           <Info>
             {`${translate(
@@ -231,9 +209,7 @@ export const EditCreatureForm: FC<TProps> = ({
             )}${healthLevel.modifiers?.commonDiceBonus ? ` (${healthLevel.modifiers.commonDiceBonus})` : ""}`}
           </Info>
           {/* Раны */}
-          <DetailsSectionTitle>
-            {translate("createUnit.wounds")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.wounds")}</CardSectionTitle>
           <ArrayEditor
             array={bodyWounds}
             onChange={(bodyWounds) =>
@@ -252,19 +228,14 @@ export const EditCreatureForm: FC<TProps> = ({
             }))}
             allowDuplicates
             addTitle={translate("editWounds.add")}
-            isOverflow={
-              getCreatureHealthLevel(creature.healthLevels, bodyWounds).name ===
-              "final"
-            }
+            isOverflow={getCreatureHealthLevel(creature.healthLevels, bodyWounds).name === "final"}
           />
         </>
       }
       healthLevels={
         <>
           {/* Уровни здоровья */}
-          <DetailsSectionTitle>
-            {translate("createUnit.healthLevels")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.healthLevels")}</CardSectionTitle>
           <EditHealthLevels
             healthLevels={creature.healthLevels}
             onChange={(healthLevels) =>

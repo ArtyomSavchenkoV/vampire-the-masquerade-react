@@ -2,16 +2,8 @@ import { Human } from "domain/human/Human";
 import { FC, HTMLAttributes } from "react";
 import { HumanLayout } from "./common/HumanLayout";
 import useTranslate from "services/translate/useTranslate";
-import {
-  AbilityName,
-  BaseAbilityLevel,
-  baseAbilityLevels,
-} from "domain/Abilities";
-import {
-  AttributeName,
-  BaseAttributeLevel,
-  baseAttributeLevels,
-} from "domain/Attributes";
+import { AbilityName, BaseAbilityLevel, baseAbilityLevels } from "domain/Abilities";
+import { AttributeName, BaseAttributeLevel, baseAttributeLevels } from "domain/Attributes";
 import {
   MentalStability,
   MentalStabilityLevel,
@@ -21,8 +13,8 @@ import { Input } from "baseComponents/Input";
 import { NameTitleText } from "./common/NameTitleText";
 import { TitleText } from "./common/TitleText";
 import { NameInput } from "./common/NameInput";
-import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
-import { WithoutBorderSelect } from "commonComponents/WithoutBorderSelect";
+import { CardSectionTitle } from "baseComponents/CardSectionTitle";
+import { WithoutBorderSelect } from "baseComponents/WithoutBorderSelect";
 import { aggregateModifiers } from "domain/human/CalculatedHuman";
 import { ArrayEditor } from "./common/ArrayEditor";
 import { PartialObjectEditor } from "./common/PartialObjectEditor";
@@ -39,7 +31,7 @@ import { getHumanHealthLevel } from "domain/human/Health";
 import { EditHealthLevels } from "./common/EditHealthLevels";
 import { Info } from "./common/Info";
 import { completeHealthEvents } from "domain/human/ResourcesHistory";
-import { NumberCheckboxesInput } from "commonComponents/NumberCheckboxesInput";
+import { NumberCheckboxesInput } from "baseComponents/NumberCheckboxesInput";
 
 interface TProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   human: Human;
@@ -50,10 +42,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
   const { translate } = useTranslate();
   const attributesMaxLimit = aggregateModifiers(human).attributesMaxLimit;
 
-  const attributeChangeHandler = (
-    name: AttributeName,
-    value: BaseAttributeLevel,
-  ) => {
+  const attributeChangeHandler = (name: AttributeName, value: BaseAttributeLevel) => {
     onChange({
       ...human,
       attributes: { ...human.attributes, [name]: value },
@@ -67,10 +56,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
     });
   };
 
-  const mentalStabilityHandler = (
-    name: MentalStability,
-    value: MentalStabilityLevel,
-  ) => {
+  const mentalStabilityHandler = (name: MentalStability, value: MentalStabilityLevel) => {
     onChange({
       ...human,
       mentalStability: { ...human.mentalStability, [name]: value },
@@ -103,9 +89,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
         <NameTitleText title={translate("fields.player")}>
           <NameInput
             value={human.player ?? ""}
-            onChange={(ev) =>
-              onChange({ ...human, player: ev.target.value || null })
-            }
+            onChange={(ev) => onChange({ ...human, player: ev.target.value || null })}
           />
         </NameTitleText>
       }
@@ -114,9 +98,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
         <TitleText title={translate("fields.chronicle")}>
           <Input
             value={human.chronicle ?? ""}
-            onChange={(ev) =>
-              onChange({ ...human, chronicle: ev.target.value || null })
-            }
+            onChange={(ev) => onChange({ ...human, chronicle: ev.target.value || null })}
           />
         </TitleText>
       }
@@ -133,9 +115,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
           <TitleText title={translate("fields.demeanor")}>
             <Input
               value={human.demeanor}
-              onChange={(ev) =>
-                onChange({ ...human, demeanor: ev.target.value })
-              }
+              onChange={(ev) => onChange({ ...human, demeanor: ev.target.value })}
             />
           </TitleText>
           {/* Амплуа */}
@@ -150,9 +130,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
       physical={
         <>
           {/* Физические */}
-          <DetailsSectionTitle>
-            {translate("createUnit.physical")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.physical")}</CardSectionTitle>
           {/* Сила */}
           <TitleText title={translate("attributes.strength")}>
             {attributesMaxLimit?.strength === 0 && 0}
@@ -203,9 +181,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
       social={
         <>
           {/* Социальные */}
-          <DetailsSectionTitle>
-            {translate("createUnit.social")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.social")}</CardSectionTitle>
           {/* Обаяние */}
           <TitleText title={translate("attributes.charisma")}>
             {attributesMaxLimit?.charisma === 0 && 0}
@@ -231,9 +207,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
                   name: translate(`parametersEditLevels.${value}`),
                 }))}
                 value={human.attributes.manipulation}
-                onChange={(value) =>
-                  attributeChangeHandler("manipulation", value)
-                }
+                onChange={(value) => attributeChangeHandler("manipulation", value)}
                 disabled={attributesMaxLimit?.manipulation === 0}
               />
             )}
@@ -248,9 +222,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
                   name: translate(`parametersEditLevels.${value}`),
                 }))}
                 value={human.attributes.appearance}
-                onChange={(value) =>
-                  attributeChangeHandler("appearance", value)
-                }
+                onChange={(value) => attributeChangeHandler("appearance", value)}
               />
             )}
           </TitleText>
@@ -259,9 +231,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
       mental={
         <>
           {/* Ментальные */}
-          <DetailsSectionTitle>
-            {translate("createUnit.mental")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.mental")}</CardSectionTitle>
           {/* Восприятие */}
           <TitleText title={translate("attributes.perception")}>
             {attributesMaxLimit?.perception === 0 && 0}
@@ -272,9 +242,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
                   name: translate(`parametersEditLevels.${value}`),
                 }))}
                 value={human.attributes.perception}
-                onChange={(value) =>
-                  attributeChangeHandler("perception", value)
-                }
+                onChange={(value) => attributeChangeHandler("perception", value)}
               />
             )}
           </TitleText>
@@ -288,9 +256,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
                   name: translate(`parametersEditLevels.${value}`),
                 }))}
                 value={human.attributes.intelligence}
-                onChange={(value) =>
-                  attributeChangeHandler("intelligence", value)
-                }
+                onChange={(value) => attributeChangeHandler("intelligence", value)}
               />
             )}
           </TitleText>
@@ -313,9 +279,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
       talents={
         <>
           {/* Таланты */}
-          <DetailsSectionTitle>
-            {translate("createUnit.talents")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.talents")}</CardSectionTitle>
           {/* Атлетика */}
           <TitleText title={translate("abilities.athletics")}>
             <WithoutBorderSelect
@@ -431,9 +395,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
       skills={
         <>
           {/* Навыки */}
-          <DetailsSectionTitle>
-            {translate("createUnit.skills")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.skills")}</CardSectionTitle>
           {/* Вождение */}
           <TitleText title={translate("abilities.drive")}>
             <WithoutBorderSelect
@@ -549,9 +511,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
       knowledges={
         <>
           {/* Знания */}
-          <DetailsSectionTitle>
-            {translate("createUnit.knowledges")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.knowledges")}</CardSectionTitle>
           {/* Гуманитарные науки */}
           <TitleText title={translate("abilities.academics")}>
             <WithoutBorderSelect
@@ -667,9 +627,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
       backgrounds={
         <>
           {/* Факты биографии */}
-          <DetailsSectionTitle>
-            {translate("createUnit.backgrounds")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.backgrounds")}</CardSectionTitle>
           <PartialObjectEditor
             object={human.backgrounds}
             onChange={(backgrounds) => onChange({ ...human, backgrounds })}
@@ -688,9 +646,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
       mentalStability={
         <>
           {/* Добродетели */}
-          <DetailsSectionTitle>
-            {translate("createUnit.mentalStability")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.mentalStability")}</CardSectionTitle>
           {/* Совесть/решимость" */}
           <TitleText title={translate("mentalStability.morality")}>
             <WithoutBorderSelect
@@ -729,9 +685,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
       meritsAndFlaws={
         <>
           {/* Достоинства */}
-          <DetailsSectionTitle>
-            {translate("createUnit.merits")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.merits")}</CardSectionTitle>
           <ArrayEditor
             array={human.merits}
             onChange={(merits) =>
@@ -740,18 +694,16 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
                 merits,
               })
             }
-            options={getDefinedEntries(
-              merits as Record<MeritName, MeritsAndFlawsData>,
-            ).map(({ key }) => ({
-              value: key,
-              name: translate(`merits.${key}`),
-            }))}
+            options={getDefinedEntries(merits as Record<MeritName, MeritsAndFlawsData>).map(
+              ({ key }) => ({
+                value: key,
+                name: translate(`merits.${key}`),
+              }),
+            )}
             addTitle={translate("editMeritsAndFlaws.addMerit")}
           />
           {/* Недостатки */}
-          <DetailsSectionTitle>
-            {translate("createUnit.flaws")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.flaws")}</CardSectionTitle>
           <ArrayEditor
             array={human.flaws}
             onChange={(flaws) =>
@@ -760,12 +712,12 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
                 flaws,
               })
             }
-            options={getDefinedEntries(
-              flaws as Record<FlawName, MeritsAndFlawsData>,
-            ).map(({ key }) => ({
-              value: key,
-              name: translate(`flaws.${key}`),
-            }))}
+            options={getDefinedEntries(flaws as Record<FlawName, MeritsAndFlawsData>).map(
+              ({ key }) => ({
+                value: key,
+                name: translate(`flaws.${key}`),
+              }),
+            )}
             addTitle={translate("editMeritsAndFlaws.addFlaw")}
           />
         </>
@@ -773,16 +725,12 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
       centerBottom={
         <>
           {/* Человечность/Путь */}
-          <DetailsSectionTitle>
-            {translate("createUnit.humanityOrPathRating")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.humanityOrPathRating")}</CardSectionTitle>
           <TitleText title={translate("fields.humanityOrPathRating")}>
             <Select
               value={human.humanityOrPathRating}
               options={humanityOrPathRatings}
-              onChange={(humanityOrPathRating) =>
-                onChange({ ...human, humanityOrPathRating })
-              }
+              onChange={(humanityOrPathRating) => onChange({ ...human, humanityOrPathRating })}
             />
           </TitleText>
 
@@ -790,15 +738,11 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
           <TitleText title={translate("fields.pillar")}>
             <Input
               value={human.pillar ?? ""}
-              onChange={(ev) =>
-                onChange({ ...human, pillar: ev.target.value || null })
-              }
+              onChange={(ev) => onChange({ ...human, pillar: ev.target.value || null })}
             />
           </TitleText>
           {/* Воля */}
-          <DetailsSectionTitle>
-            {translate("fields.willpower")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("fields.willpower")}</CardSectionTitle>
           <NumberCheckboxesInput
             value={human.willpower}
             max={human.maxWillpower}
@@ -813,10 +757,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
                 onChange({
                   ...human,
                   maxWillpower,
-                  willpower:
-                    human.willpower > maxWillpower
-                      ? maxWillpower
-                      : human.willpower,
+                  willpower: human.willpower > maxWillpower ? maxWillpower : human.willpower,
                 })
               }
             />
@@ -826,9 +767,9 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
       health={
         <>
           {/* Здоровье */}
-          <DetailsSectionTitle>
+          <CardSectionTitle>
             {`${translate("createUnit.health")}: ${MAX_HEALTH - bodyWounds.length}/${MAX_HEALTH}`}
-          </DetailsSectionTitle>
+          </CardSectionTitle>
           {/* Уровень здоровья */}
           <Info>
             {`${translate(
@@ -836,9 +777,7 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
             )}${healthLevel.modifiers?.commonDiceBonus ? ` (${healthLevel.modifiers.commonDiceBonus})` : ""}`}
           </Info>
           {/* Раны */}
-          <DetailsSectionTitle>
-            {translate("createUnit.wounds")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.wounds")}</CardSectionTitle>
           <ArrayEditor
             array={bodyWounds}
             onChange={(bodyWounds) =>
@@ -857,19 +796,14 @@ export const EditHumanForm: FC<TProps> = ({ human, onChange, ...props }) => {
             }))}
             allowDuplicates
             addTitle={translate("editWounds.add")}
-            isOverflow={
-              getHumanHealthLevel(human.healthLevels, bodyWounds).name ===
-              "final"
-            }
+            isOverflow={getHumanHealthLevel(human.healthLevels, bodyWounds).name === "final"}
           />
         </>
       }
       healthLevels={
         <>
           {/* Уровни здоровья */}
-          <DetailsSectionTitle>
-            {translate("createUnit.healthLevels")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.healthLevels")}</CardSectionTitle>
           <EditHealthLevels
             healthLevels={human.healthLevels}
             onChange={(healthLevels) =>

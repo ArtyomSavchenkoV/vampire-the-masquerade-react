@@ -5,11 +5,11 @@ import { ComponentProps, FC, useState } from "react";
 import useTranslate from "services/translate/useTranslate";
 import { useEditIniciativeSelector } from "./selectors";
 import { useActions } from "store/selectors";
-import { NullablePositiveNumberInput } from "commonComponents/NullablePositiveNumberInput";
+import { NullablePositiveNumberInput } from "baseComponents/NullablePositiveNumberInput";
 import styled from "@emotion/styled";
-import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
+import { CardSectionTitle } from "baseComponents/CardSectionTitle";
 import { joinStrings } from "utils/string/joinStrings";
-import { NumberCheckboxesInput } from "commonComponents/NumberCheckboxesInput";
+import { NumberCheckboxesInput } from "baseComponents/NumberCheckboxesInput";
 import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
 const Input = styled(NullablePositiveNumberInput)`
@@ -32,13 +32,8 @@ export const EditInitiative: FC<TProps> = withErrorBoundary(({ unitId, onClick, 
   const [open, setOpen] = useState(false);
   const [newInitiative, setNewInitiative] = useState<number | null>(null);
   const setNewInitiativeHandler = (initiative: number | null) =>
-    setNewInitiative(
-      initiative === null ? null : initiative > 50 ? 50 : initiative,
-    );
-  const dice =
-    newInitiative !== null
-      ? newInitiative - dexterity - wits - commonDiceBonus
-      : null;
+    setNewInitiative(initiative === null ? null : initiative > 50 ? 50 : initiative);
+  const dice = newInitiative !== null ? newInitiative - dexterity - wits - commonDiceBonus : null;
   return (
     <>
       <Button
@@ -67,9 +62,7 @@ export const EditInitiative: FC<TProps> = withErrorBoundary(({ unitId, onClick, 
           onClose={() => setOpen(false)}
         >
           {/* Формула расчёта инициативы */}
-          <DetailsSectionTitle>
-            {translate("editInitiative.formula")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("editInitiative.formula")}</CardSectionTitle>
           <Content>
             {joinStrings(
               " ",
@@ -86,27 +79,19 @@ export const EditInitiative: FC<TProps> = withErrorBoundary(({ unitId, onClick, 
           </Content>
 
           {/* Бросок инициативы */}
-          <DetailsSectionTitle>
-            {translate("editInitiative.enterDiceResult")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("editInitiative.enterDiceResult")}</CardSectionTitle>
           <NumberCheckboxesInput
             value={dice || 0}
-            onChange={(dice) =>
-              setNewInitiativeHandler(dexterity + wits + dice + commonDiceBonus)
-            }
+            onChange={(dice) => setNewInitiativeHandler(dexterity + wits + dice + commonDiceBonus)}
             max={(dice || 0) > 10 ? dice || 0 : 10}
           />
 
           {/* Прямой ввод инициативы */}
-          <DetailsSectionTitle>
-            {translate("editInitiative.orEnterInitiative")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("editInitiative.orEnterInitiative")}</CardSectionTitle>
           <Content>
             <Input
               value={newInitiative}
-              onChange={(newInitiative) =>
-                setNewInitiativeHandler(newInitiative)
-              }
+              onChange={(newInitiative) => setNewInitiativeHandler(newInitiative)}
             />
           </Content>
         </DialogWindow>

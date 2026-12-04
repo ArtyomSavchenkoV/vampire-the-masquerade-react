@@ -1,6 +1,6 @@
 import { ComponentProps, FC } from "react";
 import styled from "@emotion/styled";
-import { TitleText as BaseTitleText } from "commonComponents/TitleText";
+import { TitleText as BaseTitleText } from "baseComponents/TitleText";
 
 const Root = styled(BaseTitleText)`
   font-size: 2em;

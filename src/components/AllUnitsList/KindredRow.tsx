@@ -3,7 +3,7 @@ import { FC, memo } from "react";
 import { useKindredRowSelector } from "./selectors";
 import { useActions } from "store/selectors";
 import useTranslate from "services/translate/useTranslate";
-import { StyledRow } from "commonComponents/StyledRow";
+import { ClickableTr } from "baseComponents/ClickableTr";
 import { MAX_HEALTH } from "data/kindredHealthLevels";
 import { ButtonsTd } from "commonComponents/ButtonsTd";
 import { Checkbox } from "baseComponents/Checkbox";
@@ -22,7 +22,7 @@ export const KindredRow: FC<TProps> = withErrorBoundary(
     const { selectUnit, addToScene, removeFromScene } = useActions();
 
     return (
-      <StyledRow
+      <ClickableTr
         isSelected={kindredRow.isSelected}
         onClick={() => selectUnit(kindredRow.isSelected ? null : id)}
       >
@@ -67,7 +67,7 @@ export const KindredRow: FC<TProps> = withErrorBoundary(
           {/* Действия над персонажем */}
           <UnitActions unitId={id} />
         </ButtonsTd>
-      </StyledRow>
+      </ClickableTr>
     );
   }),
 );

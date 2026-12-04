@@ -2,7 +2,7 @@ import styled from "@emotion/styled";
 import { Tr } from "baseComponents/Tr";
 import { colorMix } from "utils/styles/colorMix";
 
-export const StyledRow = styled(Tr)<{ isSelected: boolean }>(
+export const ClickableTr = styled(Tr)<{ isSelected: boolean }>(
   ({ isSelected, theme }) => ({
     backgroundColor: isSelected
       ? colorMix(theme.palette.sapphire, "transparent", 85)

@@ -2,11 +2,11 @@ import styled from "@emotion/styled";
 import { Button } from "baseComponents/Button";
 import { Input } from "baseComponents/Input";
 import { HealCheckbox } from "icons/HealCheckBox";
-import { NumberCheckboxesInput } from "commonComponents/NumberCheckboxesInput";
-import { TitleText } from "commonComponents/TitleText";
+import { NumberCheckboxesInput } from "baseComponents/NumberCheckboxesInput";
+import { TitleText } from "baseComponents/TitleText";
 import { WoundType } from "domain/Wound";
 import { FC, useState } from "react";
-import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
+import { CardSectionTitle } from "baseComponents/CardSectionTitle";
 import useTranslate from "services/translate/useTranslate";
 
 const Buttons = styled.div({
@@ -20,11 +20,7 @@ const StyledButton = styled(Button)`
 `;
 
 interface TProps {
-  onHeal: (values: {
-    value: number;
-    description: string;
-    type: WoundType;
-  }) => void;
+  onHeal: (values: { value: number; description: string; type: WoundType }) => void;
 }
 export const Form: FC<TProps> = ({ onHeal }) => {
   const { translate } = useTranslate();
@@ -49,16 +45,12 @@ export const Form: FC<TProps> = ({ onHeal }) => {
       <TitleText title={translate("healUnit.description")}>
         <Input
           value={values.description}
-          onChange={(ev) =>
-            setValues((values) => ({ ...values, description: ev.target.value }))
-          }
+          onChange={(ev) => setValues((values) => ({ ...values, description: ev.target.value }))}
         />
       </TitleText>
 
       {/* Типы исцеляемых ран */}
-      <DetailsSectionTitle>
-        {translate("healUnit.healWoundType")}
-      </DetailsSectionTitle>
+      <CardSectionTitle>{translate("healUnit.healWoundType")}</CardSectionTitle>
       <Buttons>
         {/* Обычный урон */}
         <StyledButton

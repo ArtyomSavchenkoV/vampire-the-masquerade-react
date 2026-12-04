@@ -8,7 +8,7 @@ import {
 import { FC } from "react";
 import { DisciplineLevel } from "commonComponents/DisciplineLevel";
 import { Card } from "baseComponents/Card";
-import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
+import { CardSectionTitle } from "baseComponents/CardSectionTitle";
 import useTranslate from "services/translate/useTranslate";
 import { Reference } from "components/Reference";
 
@@ -43,7 +43,7 @@ const DisciplineLevelRoot = styled(Card)<{ isNotMastered: boolean }>(
   `,
 );
 
-const Name = styled(DetailsSectionTitle)(`
+const Name = styled(CardSectionTitle)(`
   font-size: 1em;
 `);
 
@@ -52,10 +52,7 @@ interface TProps {
   /** Обретённые дисциплины */
   acquiredDisciplines?: Partial<Record<DisciplineName, TDisciplineLevel>>;
 }
-export const Disciplines: FC<TProps> = ({
-  disciplines,
-  acquiredDisciplines,
-}) => {
+export const Disciplines: FC<TProps> = ({ disciplines, acquiredDisciplines }) => {
   const { translate } = useTranslate();
   return (
     <Root>
@@ -63,10 +60,7 @@ export const Disciplines: FC<TProps> = ({
         getDefinedEntries(disciplines).map(({ key, value: masteredLevel }) => (
           <Discipline key={key}>
             {disciplineLevels.map((level) => (
-              <DisciplineLevelRoot
-                key={level}
-                isNotMastered={masteredLevel < level}
-              >
+              <DisciplineLevelRoot key={level} isNotMastered={masteredLevel < level}>
                 {/* Название */}
                 <Name>
                   {translate(`disciplines.${key}.levels.${level}.name`)}
@@ -87,37 +81,29 @@ export const Disciplines: FC<TProps> = ({
           </Discipline>
         ))}
       {acquiredDisciplines &&
-        getDefinedEntries(acquiredDisciplines).map(
-          ({ key, value: masteredLevel }) => (
-            <Discipline key={key}>
-              {disciplineLevels.map((level) => (
-                <DisciplineLevelRoot
-                  key={level}
-                  isNotMastered={masteredLevel < level}
-                >
-                  {/* Название */}
-                  <Name>
-                    {translate(`disciplines.${key}.levels.${level}.name`)}
-                    <> </>
-                    <Reference
-                      reference={{
-                        type: "disciplineLevel",
-                        discipline: key,
-                        level,
-                      }}
-                    >
-                      ( i )
-                    </Reference>
-                  </Name>
-                  <DisciplineLevel
-                    disciplineName={key}
-                    disciplineLevel={level}
-                  />
-                </DisciplineLevelRoot>
-              ))}
-            </Discipline>
-          ),
-        )}
+        getDefinedEntries(acquiredDisciplines).map(({ key, value: masteredLevel }) => (
+          <Discipline key={key}>
+            {disciplineLevels.map((level) => (
+              <DisciplineLevelRoot key={level} isNotMastered={masteredLevel < level}>
+                {/* Название */}
+                <Name>
+                  {translate(`disciplines.${key}.levels.${level}.name`)}
+                  <> </>
+                  <Reference
+                    reference={{
+                      type: "disciplineLevel",
+                      discipline: key,
+                      level,
+                    }}
+                  >
+                    ( i )
+                  </Reference>
+                </Name>
+                <DisciplineLevel disciplineName={key} disciplineLevel={level} />
+              </DisciplineLevelRoot>
+            ))}
+          </Discipline>
+        ))}
     </Root>
   );
 };

@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import { RightPanel } from "commonComponents/RightPanel";
+import { RightPanel } from "baseComponents/RightPanel";
 
 export const PADDING = 24;
 

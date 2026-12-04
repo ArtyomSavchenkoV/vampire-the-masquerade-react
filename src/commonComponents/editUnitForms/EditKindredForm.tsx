@@ -1,31 +1,20 @@
 import { Input } from "baseComponents/Input";
 import { Select } from "baseComponents/Select";
 import { ArrayEditor } from "./common/ArrayEditor";
-import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
+import { CardSectionTitle } from "baseComponents/CardSectionTitle";
 import { KindredLayout } from "./common/KindredLayout";
 import { PartialObjectEditor } from "./common/PartialObjectEditor";
 import { TitleText } from "./common/TitleText";
 import { merits, flaws } from "data/meritsAndFlaws";
-import {
-  AbilityName,
-  BaseAbilityLevel,
-  baseAbilityLevels,
-} from "domain/Abilities";
-import {
-  AttributeName,
-  BaseAttributeLevel,
-  baseAttributeLevels,
-} from "domain/Attributes";
+import { AbilityName, BaseAbilityLevel, baseAbilityLevels } from "domain/Abilities";
+import { AttributeName, BaseAttributeLevel, baseAttributeLevels } from "domain/Attributes";
 import { backgroundLevels, backgroundNames } from "domain/Backgrounds";
 import { ClanName } from "domain/Clan";
 import { woundTypes } from "domain/Wound";
 import { disciplineLevels, disciplineNames } from "domain/Discipline";
 import { humanityOrPathRatings } from "domain/HumanityOrPathRating";
 import { aggregateModifiers } from "domain/kindred/CalculatedKindred";
-import {
-  calculateGeneration,
-  getGenerationLevel,
-} from "domain/kindred/Generation";
+import { calculateGeneration, getGenerationLevel } from "domain/kindred/Generation";
 import { getKinderedHealthLevel } from "domain/kindred/Health";
 import { Kindred } from "domain/kindred/Kindred";
 import {
@@ -39,7 +28,7 @@ import { FC, HTMLAttributes, useEffect } from "react";
 import useTranslate from "services/translate/useTranslate";
 import { getDefinedEntries } from "utils/object/getDefinedEntries";
 import { ChangeClan } from "./common/ChangeClan";
-import { WithoutBorderSelect } from "commonComponents/WithoutBorderSelect";
+import { WithoutBorderSelect } from "baseComponents/WithoutBorderSelect";
 import { NameTitleText } from "./common/NameTitleText";
 import { NameInput } from "./common/NameInput";
 import { getHealthLevelTranslateKey } from "domain/Health";
@@ -55,12 +44,7 @@ interface TProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   onClanChange: (clan: ClanName) => void;
 }
 
-export const EditKindredForm: FC<TProps> = ({
-  kindred,
-  onChange,
-  onClanChange,
-  ...props
-}) => {
+export const EditKindredForm: FC<TProps> = ({ kindred, onChange, onClanChange, ...props }) => {
   const { translate } = useTranslate();
   const attributesMaxLimit = aggregateModifiers(kindred).attributesMaxLimit;
 
@@ -72,10 +56,7 @@ export const EditKindredForm: FC<TProps> = ({
     }
   }, [generationLevel.maxBloodPool, kindred, onChange]);
 
-  const attributeChangeHandler = (
-    name: AttributeName,
-    value: BaseAttributeLevel,
-  ) => {
+  const attributeChangeHandler = (name: AttributeName, value: BaseAttributeLevel) => {
     onChange({
       ...kindred,
       attributes: { ...kindred.attributes, [name]: value },
@@ -89,20 +70,14 @@ export const EditKindredForm: FC<TProps> = ({
     });
   };
 
-  const mentalStabilityHandler = (
-    name: MentalStability,
-    value: MentalStabilityLevel,
-  ) => {
+  const mentalStabilityHandler = (name: MentalStability, value: MentalStabilityLevel) => {
     onChange({
       ...kindred,
       mentalStability: { ...kindred.mentalStability, [name]: value },
     });
   };
 
-  const bodyWounds = completeHealthEvents(
-    kindred.bodyWounds,
-    kindred.resourcesHistory.health,
-  );
+  const bodyWounds = completeHealthEvents(kindred.bodyWounds, kindred.resourcesHistory.health);
 
   const healthLevel = getKinderedHealthLevel(bodyWounds);
 
@@ -122,9 +97,7 @@ export const EditKindredForm: FC<TProps> = ({
         <NameTitleText title={translate("fields.player")}>
           <NameInput
             value={kindred.player ?? ""}
-            onChange={(ev) =>
-              onChange({ ...kindred, player: ev.target.value || null })
-            }
+            onChange={(ev) => onChange({ ...kindred, player: ev.target.value || null })}
           />
         </NameTitleText>
       }
@@ -133,9 +106,7 @@ export const EditKindredForm: FC<TProps> = ({
         <TitleText title={translate("fields.chronicle")}>
           <Input
             value={kindred.chronicle ?? ""}
-            onChange={(ev) =>
-              onChange({ ...kindred, chronicle: ev.target.value || null })
-            }
+            onChange={(ev) => onChange({ ...kindred, chronicle: ev.target.value || null })}
           />
         </TitleText>
       }
@@ -145,18 +116,14 @@ export const EditKindredForm: FC<TProps> = ({
           <TitleText title={translate("fields.nature")}>
             <Input
               value={kindred.nature}
-              onChange={(ev) =>
-                onChange({ ...kindred, nature: ev.target.value })
-              }
+              onChange={(ev) => onChange({ ...kindred, nature: ev.target.value })}
             />
           </TitleText>
           {/* Маска */}
           <TitleText title={translate("fields.demeanor")}>
             <Input
               value={kindred.demeanor}
-              onChange={(ev) =>
-                onChange({ ...kindred, demeanor: ev.target.value })
-              }
+              onChange={(ev) => onChange({ ...kindred, demeanor: ev.target.value })}
             />
           </TitleText>
           {/* Амплуа */}
@@ -172,10 +139,7 @@ export const EditKindredForm: FC<TProps> = ({
         <>
           {/* Клан */}
           <TitleText title={translate("fields.clan")}>
-            <ChangeClan
-              clanName={kindred.clan.clanName}
-              onChange={onClanChange}
-            >
+            <ChangeClan clanName={kindred.clan.clanName} onChange={onClanChange}>
               {translate(`clanes.${kindred.clan.clanName}.name`)}
             </ChangeClan>
           </TitleText>
@@ -193,9 +157,7 @@ export const EditKindredForm: FC<TProps> = ({
           <TitleText title={translate("fields.sire")}>
             <Input
               value={kindred.sire ?? ""}
-              onChange={(ev) =>
-                onChange({ ...kindred, sire: ev.target.value || null })
-              }
+              onChange={(ev) => onChange({ ...kindred, sire: ev.target.value || null })}
             />
           </TitleText>
         </>
@@ -204,9 +166,7 @@ export const EditKindredForm: FC<TProps> = ({
       physical={
         <>
           {/* Физические */}
-          <DetailsSectionTitle>
-            {translate("createUnit.physical")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.physical")}</CardSectionTitle>
           {/* Сила */}
           <TitleText title={translate("attributes.strength")}>
             {attributesMaxLimit?.strength === 0 && 0}
@@ -257,9 +217,7 @@ export const EditKindredForm: FC<TProps> = ({
       social={
         <>
           {/* Социальные */}
-          <DetailsSectionTitle>
-            {translate("createUnit.social")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.social")}</CardSectionTitle>
           {/* Обаяние */}
           <TitleText title={translate("attributes.charisma")}>
             {attributesMaxLimit?.charisma === 0 && 0}
@@ -285,9 +243,7 @@ export const EditKindredForm: FC<TProps> = ({
                   name: translate(`parametersEditLevels.${value}`),
                 }))}
                 value={kindred.attributes.manipulation}
-                onChange={(value) =>
-                  attributeChangeHandler("manipulation", value)
-                }
+                onChange={(value) => attributeChangeHandler("manipulation", value)}
                 disabled={attributesMaxLimit?.manipulation === 0}
               />
             )}
@@ -302,9 +258,7 @@ export const EditKindredForm: FC<TProps> = ({
                   name: translate(`parametersEditLevels.${value}`),
                 }))}
                 value={kindred.attributes.appearance}
-                onChange={(value) =>
-                  attributeChangeHandler("appearance", value)
-                }
+                onChange={(value) => attributeChangeHandler("appearance", value)}
               />
             )}
           </TitleText>
@@ -313,9 +267,7 @@ export const EditKindredForm: FC<TProps> = ({
       mental={
         <>
           {/* Ментальные */}
-          <DetailsSectionTitle>
-            {translate("createUnit.mental")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.mental")}</CardSectionTitle>
           {/* Восприятие */}
           <TitleText title={translate("attributes.perception")}>
             {attributesMaxLimit?.perception === 0 && 0}
@@ -326,9 +278,7 @@ export const EditKindredForm: FC<TProps> = ({
                   name: translate(`parametersEditLevels.${value}`),
                 }))}
                 value={kindred.attributes.perception}
-                onChange={(value) =>
-                  attributeChangeHandler("perception", value)
-                }
+                onChange={(value) => attributeChangeHandler("perception", value)}
               />
             )}
           </TitleText>
@@ -342,9 +292,7 @@ export const EditKindredForm: FC<TProps> = ({
                   name: translate(`parametersEditLevels.${value}`),
                 }))}
                 value={kindred.attributes.intelligence}
-                onChange={(value) =>
-                  attributeChangeHandler("intelligence", value)
-                }
+                onChange={(value) => attributeChangeHandler("intelligence", value)}
               />
             )}
           </TitleText>
@@ -367,9 +315,7 @@ export const EditKindredForm: FC<TProps> = ({
       talents={
         <>
           {/* Таланты */}
-          <DetailsSectionTitle>
-            {translate("createUnit.talents")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.talents")}</CardSectionTitle>
           {/* Атлетика */}
           <TitleText title={translate("abilities.athletics")}>
             <WithoutBorderSelect
@@ -485,9 +431,7 @@ export const EditKindredForm: FC<TProps> = ({
       skills={
         <>
           {/* Навыки */}
-          <DetailsSectionTitle>
-            {translate("createUnit.skills")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.skills")}</CardSectionTitle>
           {/* Вождение */}
           <TitleText title={translate("abilities.drive")}>
             <WithoutBorderSelect
@@ -603,9 +547,7 @@ export const EditKindredForm: FC<TProps> = ({
       knowledges={
         <>
           {/* Знания */}
-          <DetailsSectionTitle>
-            {translate("createUnit.knowledges")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.knowledges")}</CardSectionTitle>
           {/* Гуманитарные науки */}
           <TitleText title={translate("abilities.academics")}>
             <WithoutBorderSelect
@@ -721,9 +663,7 @@ export const EditKindredForm: FC<TProps> = ({
       disciplines={
         <>
           {/* Дисциплины */}
-          <DetailsSectionTitle>
-            {translate("fields.disciplines")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("fields.disciplines")}</CardSectionTitle>
           <PartialObjectEditor
             object={kindred.clan.disciplines}
             onChange={(disciplines) =>
@@ -738,9 +678,7 @@ export const EditKindredForm: FC<TProps> = ({
             options={disciplineNames
               .filter(
                 (disciplineName) =>
-                  !Object.keys(kindred.acquiredDisciplines).includes(
-                    disciplineName,
-                  ),
+                  !Object.keys(kindred.acquiredDisciplines).includes(disciplineName),
               )
               .map((value) => ({
                 value,
@@ -754,9 +692,7 @@ export const EditKindredForm: FC<TProps> = ({
             isObjectFixed={kindred.clan.clanName !== "Other"}
           />
           {/* Обретённые дисциплины */}
-          <DetailsSectionTitle>
-            {translate("fields.acquiredDisciplines")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("fields.acquiredDisciplines")}</CardSectionTitle>
           <PartialObjectEditor
             object={kindred.acquiredDisciplines}
             onChange={(disciplines) =>
@@ -767,10 +703,7 @@ export const EditKindredForm: FC<TProps> = ({
             }
             options={disciplineNames
               .filter(
-                (disciplineName) =>
-                  !Object.keys(kindred.clan.disciplines).includes(
-                    disciplineName,
-                  ),
+                (disciplineName) => !Object.keys(kindred.clan.disciplines).includes(disciplineName),
               )
               .map((value) => ({
                 value,
@@ -787,9 +720,7 @@ export const EditKindredForm: FC<TProps> = ({
       backgrounds={
         <>
           {/* Факты биографии */}
-          <DetailsSectionTitle>
-            {translate("createUnit.backgrounds")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.backgrounds")}</CardSectionTitle>
           <PartialObjectEditor
             object={kindred.backgrounds}
             onChange={(backgrounds) => onChange({ ...kindred, backgrounds })}
@@ -808,9 +739,7 @@ export const EditKindredForm: FC<TProps> = ({
       mentalStability={
         <>
           {/* Добродетели */}
-          <DetailsSectionTitle>
-            {translate("createUnit.mentalStability")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.mentalStability")}</CardSectionTitle>
           {/* Совесть/решимость" */}
           <TitleText title={translate("mentalStability.morality")}>
             <WithoutBorderSelect
@@ -849,9 +778,7 @@ export const EditKindredForm: FC<TProps> = ({
       meritsAndFlaws={
         <>
           {/* Достоинства */}
-          <DetailsSectionTitle>
-            {translate("createUnit.merits")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.merits")}</CardSectionTitle>
           <ArrayEditor
             array={kindred.merits}
             onChange={(merits) =>
@@ -860,13 +787,8 @@ export const EditKindredForm: FC<TProps> = ({
                 merits,
               })
             }
-            options={getDefinedEntries(
-              merits as Record<MeritName, MeritsAndFlawsData>,
-            )
-              .filter(
-                ({ value }) =>
-                  !value?.abandonForClans?.includes(kindred.clan.clanName),
-              )
+            options={getDefinedEntries(merits as Record<MeritName, MeritsAndFlawsData>)
+              .filter(({ value }) => !value?.abandonForClans?.includes(kindred.clan.clanName))
               .map(({ key }) => ({
                 value: key,
                 name: translate(`merits.${key}`),
@@ -874,9 +796,7 @@ export const EditKindredForm: FC<TProps> = ({
             addTitle={translate("editMeritsAndFlaws.addMerit")}
           />
           {/* Недостатки */}
-          <DetailsSectionTitle>
-            {translate("createUnit.flaws")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.flaws")}</CardSectionTitle>
           <ArrayEditor
             array={kindred.flaws}
             onChange={(flaws) =>
@@ -885,13 +805,8 @@ export const EditKindredForm: FC<TProps> = ({
                 flaws,
               })
             }
-            options={getDefinedEntries(
-              flaws as Record<FlawName, MeritsAndFlawsData>,
-            )
-              .filter(
-                ({ value }) =>
-                  !value?.abandonForClans?.includes(kindred.clan.clanName),
-              )
+            options={getDefinedEntries(flaws as Record<FlawName, MeritsAndFlawsData>)
+              .filter(({ value }) => !value?.abandonForClans?.includes(kindred.clan.clanName))
               .map(({ key }) => ({
                 value: key,
                 name: translate(`flaws.${key}`),
@@ -903,16 +818,12 @@ export const EditKindredForm: FC<TProps> = ({
       centerBottom={
         <>
           {/* Человечность/Путь */}
-          <DetailsSectionTitle>
-            {translate("createUnit.humanityOrPathRating")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.humanityOrPathRating")}</CardSectionTitle>
           <TitleText title={translate("fields.humanityOrPathRating")}>
             <Select
               value={kindred.humanityOrPathRating}
               options={humanityOrPathRatings}
-              onChange={(humanityOrPathRating) =>
-                onChange({ ...kindred, humanityOrPathRating })
-              }
+              onChange={(humanityOrPathRating) => onChange({ ...kindred, humanityOrPathRating })}
             />
           </TitleText>
 
@@ -920,15 +831,11 @@ export const EditKindredForm: FC<TProps> = ({
           <TitleText title={translate("fields.pillar")}>
             <Input
               value={kindred.pillar ?? ""}
-              onChange={(ev) =>
-                onChange({ ...kindred, pillar: ev.target.value || null })
-              }
+              onChange={(ev) => onChange({ ...kindred, pillar: ev.target.value || null })}
             />
           </TitleText>
           {/* Воля */}
-          <DetailsSectionTitle>
-            {translate("fields.willpower")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("fields.willpower")}</CardSectionTitle>
           {/* Воля */}
           <NumberCheckboxesInput
             value={kindred.willpower}
@@ -944,18 +851,13 @@ export const EditKindredForm: FC<TProps> = ({
                 onChange({
                   ...kindred,
                   maxWillpower,
-                  willpower:
-                    kindred.willpower > maxWillpower
-                      ? maxWillpower
-                      : kindred.willpower,
+                  willpower: kindred.willpower > maxWillpower ? maxWillpower : kindred.willpower,
                 })
               }
             />
           </TitleText>
           {/* Запас крови */}
-          <DetailsSectionTitle>
-            {translate("fields.bloodPool")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("fields.bloodPool")}</CardSectionTitle>
           <NumberCheckboxesInput
             value={kindred.bloodPool}
             max={generationLevel.maxBloodPool}
@@ -976,9 +878,9 @@ export const EditKindredForm: FC<TProps> = ({
       health={
         <>
           {/* Здоровье */}
-          <DetailsSectionTitle>
+          <CardSectionTitle>
             {`${translate("createUnit.health")}: ${MAX_HEALTH - bodyWounds.length}/${MAX_HEALTH}`}
-          </DetailsSectionTitle>
+          </CardSectionTitle>
           {/* Уровень здоровья */}
           <Info>
             {`${translate(
@@ -986,9 +888,7 @@ export const EditKindredForm: FC<TProps> = ({
             )}${healthLevel.modifiers?.commonDiceBonus ? ` (${healthLevel.modifiers.commonDiceBonus})` : ""}`}
           </Info>
           {/* Раны */}
-          <DetailsSectionTitle>
-            {translate("createUnit.wounds")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.wounds")}</CardSectionTitle>
           <ArrayEditor
             array={bodyWounds}
             onChange={(bodyWounds) =>
