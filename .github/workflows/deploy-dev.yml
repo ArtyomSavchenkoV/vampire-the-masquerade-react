@@ -30,7 +30,7 @@ jobs:
           BUILD_PATH: build-dev
       - name: Склеить релизный корень + новый dev
         run: |
-          mkdir -p build
+          mkdir -p build/dev
           if git clone --depth 1 --branch gh-pages "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages-current; then
             cp -r gh-pages-current/. build/
             rm -rf build/dev build/.git
@@ -38,7 +38,7 @@ jobs:
             echo "::error::Не удалось склонировать gh-pages — публикация отменена, чтобы не затереть релизный корень"
             exit 1
           fi
-          cp -r build-dev/. build/
+          cp -r build-dev/. build/dev/
           echo "=== Содержимое перед публикацией ==="
           ls -A build
       - uses: peaceiris/actions-gh-pages@v4
