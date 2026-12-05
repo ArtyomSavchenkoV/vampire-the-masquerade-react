@@ -30,8 +30,27 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          PUBLIC_URL: /vampire-the-masquerade-react
+          BUILD_PATH: build-prod
+      - name: Забрать текущий gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages-current
+        continue-on-error: true      # при первом запуске ветки ещё нет — это нормально
+      - name: Склеить релиз + dev
+        run: |
+          mkdir -p build
+          if [ -d gh-pages-current/dev ]; then
+            cp -r gh-pages-current/dev build/dev
+          else
+            echo "dev пока не существует — пропускаю"
+          fi
+          cp -r build-prod/. build/
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: ./build
+          force_orphan: true
