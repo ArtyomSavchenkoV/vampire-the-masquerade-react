@@ -33,21 +33,18 @@ jobs:
         env:
           PUBLIC_URL: /vampire-the-masquerade-react
           BUILD_PATH: build-prod
-      - name: Забрать текущий gh-pages
-        uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-          path: gh-pages-current
-        continue-on-error: true      # при первом запуске ветки ещё нет — это нормально
       - name: Склеить релиз + dev
         run: |
           mkdir -p build
-          if [ -d gh-pages-current/dev ]; then
+          if git ls-remote --exit-code --heads "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages >/dev/null; then
+            git clone --depth 1 --branch gh-pages "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages-current
             cp -r gh-pages-current/dev build/dev
           else
-            echo "dev пока не существует — пропускаю"
+            echo "gh-pages ещё не существует — публикую релиз без dev"
           fi
           cp -r build-prod/. build/
+          echo "=== Содержимое перед публикацией ==="
+          ls -A build
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
