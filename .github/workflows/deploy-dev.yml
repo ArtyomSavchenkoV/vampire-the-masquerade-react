@@ -3,9 +3,7 @@ name: Deploy dev
 on:
   push:
     branches: [ dev ]
-
-permissions:
-  contents: write
+  workflow_dispatch:
 
 concurrency:
   group: dev-deploy
@@ -26,9 +24,26 @@ jobs:
       - run: npm run build
         env:
           PUBLIC_URL: /vampire-the-masquerade-react/dev
+          BUILD_PATH: build-dev
+      - name: Забрать текущий gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages-current
+        continue-on-error: true
+      - name: Склеить релизный корень + новый dev
+        run: |
+          mkdir -p build
+          if [ -d gh-pages-current ]; then
+            cp -r gh-pages-current/. build/
+            rm -rf build/dev        # старый dev выкидываем, сейчас положим свежий
+          else
+            echo "gh-pages пока не существует — пропускаю"
+          fi
+          cp -r build-dev/. build/
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: ./build
-          destination_dir: dev
+          force_orphan: true
