@@ -5,6 +5,9 @@ on:
     branches: [ dev ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: dev-deploy
   cancel-in-progress: true
@@ -25,22 +28,19 @@ jobs:
         env:
           PUBLIC_URL: /vampire-the-masquerade-react/dev
           BUILD_PATH: build-dev
-      - name: Забрать текущий gh-pages
-        uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-          path: gh-pages-current
-        continue-on-error: true
       - name: Склеить релизный корень + новый dev
         run: |
           mkdir -p build
-          if [ -d gh-pages-current ]; then
+          if git clone --depth 1 --branch gh-pages "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages-current; then
             cp -r gh-pages-current/. build/
-            rm -rf build/dev        # старый dev выкидываем, сейчас положим свежий
+            rm -rf build/dev build/.git
           else
-            echo "gh-pages пока не существует — пропускаю"
+            echo "::error::Не удалось склонировать gh-pages — публикация отменена, чтобы не затереть релизный корень"
+            exit 1
           fi
           cp -r build-dev/. build/
+          echo "=== Содержимое перед публикацией ==="
+          ls -A build
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
