@@ -10,7 +10,7 @@ import { DisciplineLevel } from "commonComponents/DisciplineLevel";
 import { Card } from "baseComponents/Card";
 import { CardSectionTitle } from "baseComponents/CardSectionTitle";
 import useTranslate from "services/translate/useTranslate";
-import { Reference } from "components/Reference";
+import { Reference } from "commonComponents/Reference";
 
 const Root = styled.div(`
   display: flex;

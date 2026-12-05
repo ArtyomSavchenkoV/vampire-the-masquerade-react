@@ -20,7 +20,7 @@ import { getDefinedEntries } from "utils/object/getDefinedEntries";
 import { TitleText } from "baseComponents/TitleText";
 import { Divider } from "baseComponents/Divider";
 import { mapObject } from "utils/object/mapObject";
-import { Reference } from "components/Reference";
+import { Reference } from "commonComponents/Reference";
 import { Text } from "baseComponents/Text";
 import { Tabs } from "baseComponents/Tabs";
 
