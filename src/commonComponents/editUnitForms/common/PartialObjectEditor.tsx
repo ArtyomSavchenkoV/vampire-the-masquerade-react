@@ -3,7 +3,7 @@ import { TitleText } from "./TitleText";
 import { AddElementButton } from "./AddElementButton";
 import { RemoveElementButton } from "./RemoveElementButton";
 import styled from "@emotion/styled";
-import { WithoutBorderSelect } from "commonComponents/WithoutBorderSelect";
+import { WithoutBorderSelect } from "baseComponents/WithoutBorderSelect";
 
 const TrashButton = styled(RemoveElementButton)`
   margin-left: 4px;

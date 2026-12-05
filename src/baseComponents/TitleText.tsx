@@ -2,7 +2,7 @@ import styled from "@emotion/styled";
 import { useGetElementFontSize } from "hooks/useGetElementFontSize";
 import { useOnElementResize } from "hooks/useOnElementResize";
 import { FC, HTMLAttributes, ReactNode, useRef, useState } from "react";
-import { withErrorBoundary } from "./hoc/withErrorBoundary";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
 const Root = styled.div<{
   isSmallElement: boolean;

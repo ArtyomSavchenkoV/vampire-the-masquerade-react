@@ -1,5 +1,5 @@
 import { ComponentProps, FC } from "react";
-import { TitleText as BaseTitleText } from "commonComponents/TitleText";
+import { TitleText as BaseTitleText } from "baseComponents/TitleText";
 
 interface IProps extends ComponentProps<typeof BaseTitleText> {}
 export const TitleText: FC<IProps> = ({ ...props }) => {

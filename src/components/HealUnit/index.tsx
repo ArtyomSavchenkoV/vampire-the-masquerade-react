@@ -8,12 +8,13 @@ import useTranslate from "services/translate/useTranslate";
 import { useActions } from "store/selectors";
 import { useHealUnitSelector } from "./selectors";
 import { joinStrings } from "utils/string/joinStrings";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
 interface TProps extends Omit<ComponentProps<typeof IconButton>, "children"> {
   unitId: string;
 }
 
-export const HealUnit: FC<TProps> = ({ unitId, onClick, ...props }) => {
+export const HealUnit: FC<TProps> = withErrorBoundary(({ unitId, onClick, ...props }) => {
   const { translate } = useTranslate();
   const { changeHealth } = useActions();
   const { name, player } = useHealUnitSelector(unitId);
@@ -58,4 +59,4 @@ export const HealUnit: FC<TProps> = ({ unitId, onClick, ...props }) => {
       </Dialog>
     </>
   );
-};
+});

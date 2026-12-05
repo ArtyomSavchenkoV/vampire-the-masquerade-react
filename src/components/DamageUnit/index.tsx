@@ -8,12 +8,13 @@ import { DialogWindow } from "baseComponents/DialogWindow";
 import { Dialog } from "baseComponents/Dialog";
 import { useDamageUnitSelector } from "./selectors";
 import { joinStrings } from "utils/string/joinStrings";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
 interface TProps extends Omit<ComponentProps<typeof IconButton>, "children"> {
   unitId: string;
 }
 
-export const DamageUnit: FC<TProps> = ({ unitId, onClick, ...props }) => {
+export const DamageUnit: FC<TProps> = withErrorBoundary(({ unitId, onClick, ...props }) => {
   const { translate } = useTranslate();
   const { changeHealth } = useActions();
   const {
@@ -71,4 +72,4 @@ export const DamageUnit: FC<TProps> = ({ unitId, onClick, ...props }) => {
       </Dialog>
     </>
   );
-};
+});

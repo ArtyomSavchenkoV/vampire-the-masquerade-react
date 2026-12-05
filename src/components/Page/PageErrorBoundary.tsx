@@ -1,6 +1,6 @@
 import { ReactNode, useState } from "react";
 import React from "react";
-import { ErrorIndicator } from "../../commonComponents/ErrorIndicator";
+import { ErrorIndicator } from "baseComponents/ErrorIndicator";
 import { useActions } from "store/selectors";
 import { Button } from "baseComponents/Button";
 import { initialState } from "store/initialState";

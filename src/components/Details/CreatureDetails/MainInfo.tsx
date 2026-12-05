@@ -4,15 +4,15 @@ import { TextArea } from "baseComponents/TextArea";
 import useTranslate from "services/translate/useTranslate";
 import { useActions } from "store/selectors";
 import { MainInfoLayout } from "../common/MainInfoLayout";
-import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
-import { TitleText } from "commonComponents/TitleText";
+import { CardSectionTitle } from "baseComponents/CardSectionTitle";
+import { TitleText } from "baseComponents/TitleText";
 import { getCreatureHealthLevel } from "domain/creature/Health";
 import { getHealthLevelTranslateKey } from "domain/Health";
 import { joinStrings } from "utils/string/joinStrings";
 import { HealUnit } from "components/HealUnit";
 import { DamageUnit } from "components/DamageUnit";
 import { Wounds } from "../common/Wounds";
-import { withErrorBoundary } from "commonComponents/hoc/withErrorBoundary";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
 interface TProps {
   unitId: string;
@@ -22,10 +22,7 @@ export const MainInfo: FC<TProps> = withErrorBoundary(({ unitId }) => {
   const { translate } = useTranslate();
   const { editNotes } = useActions();
   const data = useMainInfoSelector(unitId);
-  const healthLevel = getCreatureHealthLevel(
-    data.healthLevels,
-    data.bodyWounds,
-  );
+  const healthLevel = getCreatureHealthLevel(data.healthLevels, data.bodyWounds);
 
   return (
     <MainInfoLayout
@@ -38,9 +35,7 @@ export const MainInfo: FC<TProps> = withErrorBoundary(({ unitId }) => {
       social={
         <>
           {/* Вид животного */}
-          <TitleText title={translate("fields.animalSpecies")}>
-            {data.animalSpecies}
-          </TitleText>
+          <TitleText title={translate("fields.animalSpecies")}>{data.animalSpecies}</TitleText>
           {/* Амплуа */}
           <TitleText title={translate("fields.role")}>{data.role}</TitleText>
         </>
@@ -55,17 +50,13 @@ export const MainInfo: FC<TProps> = withErrorBoundary(({ unitId }) => {
           <TitleText title={translate("details.healthLevel")}>
             {joinStrings(
               " ",
-              translate(
-                `health.healthLevels.${getHealthLevelTranslateKey(healthLevel)}`,
-              ),
+              translate(`health.healthLevels.${getHealthLevelTranslateKey(healthLevel)}`),
               healthLevel.modifiers?.commonDiceBonus &&
                 `(${healthLevel.modifiers.commonDiceBonus})`,
             )}
           </TitleText>
           {/* Раны */}
-          <DetailsSectionTitle>
-            {translate("details.wounds")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("details.wounds")}</CardSectionTitle>
           <Wounds wounds={data.bodyWounds} healthLevels={data.healthLevels} />
         </>
       }
@@ -80,17 +71,13 @@ export const MainInfo: FC<TProps> = withErrorBoundary(({ unitId }) => {
       effects={
         <>
           {/* Действующие состояния */}
-          <DetailsSectionTitle>
-            {translate("details.states")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("details.states")}</CardSectionTitle>
         </>
       }
       notes={
         <>
           {/* Заметки */}
-          <DetailsSectionTitle>
-            {translate("details.notes")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("details.notes")}</CardSectionTitle>
           <TextArea
             value={data.notes}
             onChange={(ev) => editNotes(unitId, ev.target.value)}

@@ -1,5 +1,5 @@
-import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
-import { TitleText } from "./TitleText";
+import { CardSectionTitle } from "baseComponents/CardSectionTitle";
+import { TitleText } from "baseComponents/TitleText";
 import { Modifiers as TModifiers } from "domain/Modifiers";
 import { FC } from "react";
 import useTranslate from "services/translate/useTranslate";
@@ -16,57 +16,43 @@ export const Modifiers: FC<TProps> = ({ modifiers }) => {
       {/* Плоские бонусы к атрибутам */}
       {modifiers.attributesModifiers && (
         <>
-          <DetailsSectionTitle>
-            {translate("modifiers.attributesModifiers")}
-          </DetailsSectionTitle>
-          {getDefinedEntries(modifiers.attributesModifiers).map(
-            ({ key, value }) => (
-              <TitleText key={key} title={translate(`attributes.${key}`)}>
-                {value}
-              </TitleText>
-            ),
-          )}
+          <CardSectionTitle>{translate("modifiers.attributesModifiers")}</CardSectionTitle>
+          {getDefinedEntries(modifiers.attributesModifiers).map(({ key, value }) => (
+            <TitleText key={key} title={translate(`attributes.${key}`)}>
+              {value}
+            </TitleText>
+          ))}
         </>
       )}
 
       {/* Ограничение максимального значения атрибута */}
       {modifiers.attributesMaxLimit && (
         <>
-          <DetailsSectionTitle>
-            {translate("modifiers.attributesMaxLimit")}
-          </DetailsSectionTitle>
-          {getDefinedEntries(modifiers.attributesMaxLimit).map(
-            ({ key, value }) => (
-              <TitleText key={key} title={translate(`attributes.${key}`)}>
-                {value}
-              </TitleText>
-            ),
-          )}
+          <CardSectionTitle>{translate("modifiers.attributesMaxLimit")}</CardSectionTitle>
+          {getDefinedEntries(modifiers.attributesMaxLimit).map(({ key, value }) => (
+            <TitleText key={key} title={translate(`attributes.${key}`)}>
+              {value}
+            </TitleText>
+          ))}
         </>
       )}
 
       {/* Плоские бонусы к способностям */}
       {modifiers.abilityModifiers && (
         <>
-          <DetailsSectionTitle>
-            {translate("modifiers.abilityModifiers")}
-          </DetailsSectionTitle>
-          {getDefinedEntries(modifiers.abilityModifiers).map(
-            ({ key, value }) => (
-              <TitleText key={key} title={translate(`abilities.${key}`)}>
-                {value}
-              </TitleText>
-            ),
-          )}
+          <CardSectionTitle>{translate("modifiers.abilityModifiers")}</CardSectionTitle>
+          {getDefinedEntries(modifiers.abilityModifiers).map(({ key, value }) => (
+            <TitleText key={key} title={translate(`abilities.${key}`)}>
+              {value}
+            </TitleText>
+          ))}
         </>
       )}
 
       {/* Кубики для поглощения урона */}
       {modifiers.absorptionDice && (
         <>
-          <DetailsSectionTitle>
-            {translate("modifiers.absorptionDice")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("modifiers.absorptionDice")}</CardSectionTitle>
           {getDefinedEntries(modifiers.absorptionDice).map(({ key, value }) => (
             <TitleText key={key} title={translate(`wounds.${key}`)}>
               {value}
@@ -78,25 +64,19 @@ export const Modifiers: FC<TProps> = ({ modifiers }) => {
       {/* Множители получения ранений */}
       {modifiers.woundMultipliers && (
         <>
-          <DetailsSectionTitle>
-            {translate("modifiers.woundMultipliers")}
-          </DetailsSectionTitle>
-          {getDefinedEntries(modifiers.woundMultipliers).map(
-            ({ key, value }) => (
-              <TitleText key={key} title={translate(`wounds.${key}`)}>
-                {value}
-              </TitleText>
-            ),
-          )}
+          <CardSectionTitle>{translate("modifiers.woundMultipliers")}</CardSectionTitle>
+          {getDefinedEntries(modifiers.woundMultipliers).map(({ key, value }) => (
+            <TitleText key={key} title={translate(`wounds.${key}`)}>
+              {value}
+            </TitleText>
+          ))}
         </>
       )}
 
       {/* Общее изменение количества кубиков при всех бросках. */}
       {modifiers.commonDiceBonus && (
         <>
-          <DetailsSectionTitle>
-            {translate("modifiers.commonDiceBonus")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("modifiers.commonDiceBonus")}</CardSectionTitle>
           {modifiers.commonDiceBonus}
         </>
       )}

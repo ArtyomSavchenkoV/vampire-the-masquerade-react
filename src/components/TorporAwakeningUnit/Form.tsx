@@ -1,6 +1,6 @@
 import { Input } from "baseComponents/Input";
 import { DialogWindow } from "baseComponents/DialogWindow";
-import { TitleText } from "commonComponents/TitleText";
+import { TitleText } from "baseComponents/TitleText";
 import { FC, useState } from "react";
 import useTranslate from "services/translate/useTranslate";
 import { joinStrings } from "utils/string/joinStrings";

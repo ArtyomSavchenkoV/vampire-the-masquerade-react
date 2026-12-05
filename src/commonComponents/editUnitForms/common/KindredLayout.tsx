@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import { Card } from "baseComponents/Card";
 import { Divider } from "baseComponents/Divider";
-import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
+import { CardSectionTitle } from "baseComponents/CardSectionTitle";
 import { useOnElementResize } from "hooks/useOnElementResize";
 import { FC, HTMLAttributes, ReactNode, useRef, useState } from "react";
 import useTranslate from "services/translate/useTranslate";
@@ -13,21 +13,17 @@ const Page = styled.div`
   flex-direction: column;
   gap: 16px;
 `;
-const Section = styled.div<{ isSmallElement: boolean }>(
-  ({ isSmallElement }) => ({
-    display: "flex",
-    gap: 16,
-    ...(isSmallElement ? { width: "100%", flexDirection: "column" } : {}),
-  }),
-);
-const List = styled(Card)<{ isSmallElement: boolean }>(
-  ({ isSmallElement }) => ({
-    display: "flex",
-    gap: 8,
-    flexDirection: "column",
-    ...(isSmallElement ? {} : { width: "100%" }),
-  }),
-);
+const Section = styled.div<{ isSmallElement: boolean }>(({ isSmallElement }) => ({
+  display: "flex",
+  gap: 16,
+  ...(isSmallElement ? { width: "100%", flexDirection: "column" } : {}),
+}));
+const List = styled(Card)<{ isSmallElement: boolean }>(({ isSmallElement }) => ({
+  display: "flex",
+  gap: 8,
+  flexDirection: "column",
+  ...(isSmallElement ? {} : { width: "100%" }),
+}));
 const ClanCurse = styled.div({
   maxHeight: "9em",
   overflow: "auto",
@@ -98,9 +94,7 @@ export const KindredLayout: FC<TProps> = ({
         </List>
         <List isSmallElement={isSmallElement}>
           {kindredSocialPosition}
-          <DetailsSectionTitle>
-            {translate("createUnit.clanCurse")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.clanCurse")}</CardSectionTitle>
           <ClanCurse>{curse}</ClanCurse>
         </List>
       </Section>

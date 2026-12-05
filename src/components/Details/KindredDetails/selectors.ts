@@ -5,8 +5,11 @@ export const useMainInfoSelector = (unitId: string) => {
   const unit = useUnitSelector(unitId);
   const calculatedKindred = useCalculatedKindredSelector(unitId);
 
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
   if (!calculatedKindred) {
-    throw new Error("useCalculatedKindredSelector return null");
+    throw new Error("selector error: data is null");
   }
 
   const notes = unit.notes;
@@ -64,7 +67,7 @@ export const useDisciplinesSelector = (unitId: string) => {
   const calculatedKindred = useCalculatedKindredSelector(unitId);
 
   if (!calculatedKindred) {
-    throw new Error("useCalculatedKindredSelector return null");
+    throw new Error("selector error: data is null");
   }
 
   const disciplines = calculatedKindred.clan.disciplines;

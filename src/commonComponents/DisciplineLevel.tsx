@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 import { Tab } from "baseComponents/Tab";
-import { withErrorBoundary } from "commonComponents/hoc/withErrorBoundary";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 import { Modifiers } from "commonComponents/Modifiers";
 import {
   DisciplineLevel as TDisciplineLevel,
@@ -14,13 +14,13 @@ import useTranslate from "services/translate/useTranslate";
 import { disciplines } from "data/disciplines";
 import { DictionaryTranslatePaths } from "dictionaries/types";
 import { DecrementUnionNumbers } from "utils/types/DecrementUnionNumbers";
-import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
+import { CardSectionTitle } from "baseComponents/CardSectionTitle";
 import { joinStrings } from "utils/string/joinStrings";
 import { getDefinedEntries } from "utils/object/getDefinedEntries";
-import { TitleText } from "commonComponents/TitleText";
+import { TitleText } from "baseComponents/TitleText";
 import { Divider } from "baseComponents/Divider";
 import { mapObject } from "utils/object/mapObject";
-import { Reference } from "components/Reference";
+import { Reference } from "commonComponents/Reference";
 import { Text } from "baseComponents/Text";
 import { Tabs } from "baseComponents/Tabs";
 
@@ -34,17 +34,11 @@ type LevelVariantName<
   TLevel extends TDisciplineLevel,
 > = keyof LevelVariants<TName, TLevel> & string;
 
-const getLevelVariants = <
-  TName extends DisciplineName,
-  TLevel extends TDisciplineLevel,
->(
+const getLevelVariants = <TName extends DisciplineName, TLevel extends TDisciplineLevel>(
   disciplineName: TName,
   disciplineLevel: TLevel,
 ): LevelVariants<TName, TLevel> =>
-  disciplines[disciplineName][disciplineLevel - 1] as LevelVariants<
-    TName,
-    TLevel
-  >;
+  disciplines[disciplineName][disciplineLevel - 1] as LevelVariants<TName, TLevel>;
 
 const typedKeys = <T extends object>(obj: T): (keyof T & string)[] =>
   Object.keys(obj) as (keyof T & string)[];
@@ -82,9 +76,7 @@ export const DisciplineLevel = withErrorBoundary(
       LevelVariantName<TName, TLevel> | undefined
     >();
 
-    const validatedSelectedVariant = useMemo<
-      LevelVariantName<TName, TLevel>
-    >(() => {
+    const validatedSelectedVariant = useMemo<LevelVariantName<TName, TLevel>>(() => {
       const fallback = variantsNames[0];
       return selectedVariant && variantsNames.includes(selectedVariant)
         ? selectedVariant
@@ -118,9 +110,7 @@ export const DisciplineLevel = withErrorBoundary(
         {/* Допустимые цели */}
         {disciplineLevelVariant.type === "usable" && (
           <>
-            <DetailsSectionTitle>
-              {translate("disciplinesDetails.targetField")}
-            </DetailsSectionTitle>
+            <CardSectionTitle>{translate("disciplinesDetails.targetField")}</CardSectionTitle>
             {joinStrings(
               ", ",
               ...disciplineLevelVariant.availableTarget.map((target) =>
@@ -131,94 +121,78 @@ export const DisciplineLevel = withErrorBoundary(
         )}
 
         {/* Стоимость активации */}
-        {disciplineLevelVariant.type === "usable" &&
-          disciplineLevelVariant.cost && (
-            <>
-              <DetailsSectionTitle>
-                {translate("disciplinesDetails.costField")}
-              </DetailsSectionTitle>
-              {getDefinedEntries(disciplineLevelVariant.cost).map(
-                ({ key, value }) => (
-                  <TitleText key={key} title={translate(`resources.${key}`)}>
-                    {value === "calculatable"
-                      ? translate("disciplinesDetails.calculatableCost")
-                      : value}
-                  </TitleText>
-                ),
-              )}
-            </>
-          )}
+        {disciplineLevelVariant.type === "usable" && disciplineLevelVariant.cost && (
+          <>
+            <CardSectionTitle>{translate("disciplinesDetails.costField")}</CardSectionTitle>
+            {getDefinedEntries(disciplineLevelVariant.cost).map(({ key, value }) => (
+              <TitleText key={key} title={translate(`resources.${key}`)}>
+                {value === "calculatable"
+                  ? translate("disciplinesDetails.calculatableCost")
+                  : value}
+              </TitleText>
+            ))}
+          </>
+        )}
 
         {/* Правило проверки */}
-        {disciplineLevelVariant.type === "usable" &&
-          disciplineLevelVariant.check && (
-            <>
-              {/* Проверка */}
-              <DetailsSectionTitle>
-                {translate("disciplinesDetails.checkField")}
-              </DetailsSectionTitle>
-              {joinStrings(
-                "+",
-                ...disciplineLevelVariant.check.selfCheck.map((checkParam) =>
-                  translate(getCheckRuleTargetTranslationKey(checkParam)),
-                ),
+        {disciplineLevelVariant.type === "usable" && disciplineLevelVariant.check && (
+          <>
+            {/* Проверка */}
+            <CardSectionTitle>{translate("disciplinesDetails.checkField")}</CardSectionTitle>
+            {joinStrings(
+              "+",
+              ...disciplineLevelVariant.check.selfCheck.map((checkParam) =>
+                translate(getCheckRuleTargetTranslationKey(checkParam)),
+              ),
+            )}
+            {/* Сложность проверки */}
+            <CardSectionTitle>
+              {translate("disciplinesDetails.checkDifficultField")}
+            </CardSectionTitle>
+            <TitleText
+              title={translate(
+                `disciplinesDetails.checkDifficult.${disciplineLevelVariant.check.type}`,
               )}
-              {/* Сложность проверки */}
-              <DetailsSectionTitle>
-                {translate("disciplinesDetails.checkDifficultField")}
-              </DetailsSectionTitle>
-              <TitleText
-                title={translate(
-                  `disciplinesDetails.checkDifficult.${disciplineLevelVariant.check.type}`,
+            >
+              {disciplineLevelVariant.check.type === "fixedDifficulty" &&
+                disciplineLevelVariant.check.difficultLevel}
+              {disciplineLevelVariant.check.type === "opposedCheck" &&
+                joinStrings(
+                  "+",
+                  ...disciplineLevelVariant.check.difficultTarget.map((checkParam) =>
+                    translate(getCheckRuleTargetTranslationKey(checkParam)),
+                  ),
                 )}
-              >
-                {disciplineLevelVariant.check.type === "fixedDifficulty" &&
-                  disciplineLevelVariant.check.difficultLevel}
-                {disciplineLevelVariant.check.type === "opposedCheck" &&
-                  joinStrings(
-                    "+",
-                    ...disciplineLevelVariant.check.difficultTarget.map(
-                      (checkParam) =>
-                        translate(getCheckRuleTargetTranslationKey(checkParam)),
-                    ),
-                  )}
-              </TitleText>
-              {/* Необходимое количество успехов */}
-              {(disciplineLevelVariant.check.type === "fixedDifficulty" ||
-                disciplineLevelVariant.check.type === "opposedCheck") &&
-                ((disciplineLevelVariant.check.requiredSuccesses.type ===
-                  "fixed" &&
-                  disciplineLevelVariant.check.requiredSuccesses.count !== 1) ||
-                  disciplineLevelVariant.check.requiredSuccesses.type ===
-                    "opposed") && (
-                  <>
-                    <DetailsSectionTitle>
-                      {translate("disciplinesDetails.checkSuccessesField")}
-                    </DetailsSectionTitle>
-                    <TitleText
-                      title={translate(
-                        `disciplinesDetails.checkSuccesses.${disciplineLevelVariant.check.requiredSuccesses.type}`,
+            </TitleText>
+            {/* Необходимое количество успехов */}
+            {(disciplineLevelVariant.check.type === "fixedDifficulty" ||
+              disciplineLevelVariant.check.type === "opposedCheck") &&
+              ((disciplineLevelVariant.check.requiredSuccesses.type === "fixed" &&
+                disciplineLevelVariant.check.requiredSuccesses.count !== 1) ||
+                disciplineLevelVariant.check.requiredSuccesses.type === "opposed") && (
+                <>
+                  <CardSectionTitle>
+                    {translate("disciplinesDetails.checkSuccessesField")}
+                  </CardSectionTitle>
+                  <TitleText
+                    title={translate(
+                      `disciplinesDetails.checkSuccesses.${disciplineLevelVariant.check.requiredSuccesses.type}`,
+                    )}
+                  >
+                    {disciplineLevelVariant.check.requiredSuccesses.type === "fixed" &&
+                      disciplineLevelVariant.check.requiredSuccesses.count}
+                    {disciplineLevelVariant.check.requiredSuccesses.type === "opposed" &&
+                      joinStrings(
+                        "+",
+                        ...disciplineLevelVariant.check.requiredSuccesses.count.map((checkParam) =>
+                          translate(getCheckRuleTargetTranslationKey(checkParam)),
+                        ),
                       )}
-                    >
-                      {disciplineLevelVariant.check.requiredSuccesses.type ===
-                        "fixed" &&
-                        disciplineLevelVariant.check.requiredSuccesses.count}
-                      {disciplineLevelVariant.check.requiredSuccesses.type ===
-                        "opposed" &&
-                        joinStrings(
-                          "+",
-                          ...disciplineLevelVariant.check.requiredSuccesses.count.map(
-                            (checkParam) =>
-                              translate(
-                                getCheckRuleTargetTranslationKey(checkParam),
-                              ),
-                          ),
-                        )}
-                    </TitleText>
-                  </>
-                )}
-            </>
-          )}
+                  </TitleText>
+                </>
+              )}
+          </>
+        )}
 
         {/* Модификаторы */}
         {disciplineLevelVariant?.effects && (
@@ -226,32 +200,28 @@ export const DisciplineLevel = withErrorBoundary(
         )}
 
         {/* Длительность */}
-        {disciplineLevelVariant.type === "usable" &&
-          disciplineLevelVariant.duration && (
-            <>
-              <Divider />
-              <TitleText title={translate("disciplinesDetails.durationField")}>
-                {(disciplineLevelVariant.duration === "scene" &&
-                  translate("disciplinesDetails.duration.scene")) ||
-                  (disciplineLevelVariant.duration === "successCount" &&
-                    translate("disciplinesDetails.duration.successCount")) ||
-                  disciplineLevelVariant.duration}
-              </TitleText>
-            </>
-          )}
+        {disciplineLevelVariant.type === "usable" && disciplineLevelVariant.duration && (
+          <>
+            <Divider />
+            <TitleText title={translate("disciplinesDetails.durationField")}>
+              {(disciplineLevelVariant.duration === "scene" &&
+                translate("disciplinesDetails.duration.scene")) ||
+                (disciplineLevelVariant.duration === "successCount" &&
+                  translate("disciplinesDetails.duration.successCount")) ||
+                disciplineLevelVariant.duration}
+            </TitleText>
+          </>
+        )}
 
         {/* Время каста */}
-        {disciplineLevelVariant.type === "usable" &&
-          disciplineLevelVariant.castDuration && (
-            <>
-              <Divider />
-              <TitleText
-                title={translate("disciplinesDetails.castDurationField")}
-              >
-                {disciplineLevelVariant.castDuration}
-              </TitleText>
-            </>
-          )}
+        {disciplineLevelVariant.type === "usable" && disciplineLevelVariant.castDuration && (
+          <>
+            <Divider />
+            <TitleText title={translate("disciplinesDetails.castDurationField")}>
+              {disciplineLevelVariant.castDuration}
+            </TitleText>
+          </>
+        )}
 
         {/* Описание */}
         <Divider />

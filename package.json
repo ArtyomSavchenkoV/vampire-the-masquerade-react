@@ -2,6 +2,7 @@
   "name": "project",
   "version": "5.0.1",
   "private": true,
+  "homepage": "https://artyomsavchenkov.github.io/vampire-the-masquerade-react",
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
@@ -47,6 +48,7 @@
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/react-document-title": "^2.0.10",
-    "@types/uuid": "^10.0.0"
+    "@types/uuid": "^10.0.0",
+    "prettier": "^3.10.2"
   }
 }

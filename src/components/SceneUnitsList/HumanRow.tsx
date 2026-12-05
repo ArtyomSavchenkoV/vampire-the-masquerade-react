@@ -3,11 +3,11 @@ import { FC, memo, useEffect } from "react";
 import useTranslate from "services/translate/useTranslate";
 import { useActions } from "store/selectors";
 import { useHumanRowSelector } from "./selectors";
-import { StyledRow } from "commonComponents/StyledRow";
+import { ClickableTr } from "baseComponents/ClickableTr";
 import { EditInitiative } from "components/EditInitiative";
 import { ButtonsTd } from "commonComponents/ButtonsTd";
 import { UnitActions } from "components/UnitActions";
-import { withErrorBoundary } from "commonComponents/hoc/withErrorBoundary";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 import { UnitsListDescription } from "commonComponents/UnitsListDescription";
 
 interface TProps {
@@ -27,7 +27,7 @@ export const HumanRow: FC<TProps> = withErrorBoundary(
     }, [humanRow, setInitiative, id]);
 
     return (
-      <StyledRow
+      <ClickableTr
         isSelected={humanRow.isSelected}
         onClick={() => selectUnit(humanRow.isSelected ? null : id)}
       >
@@ -66,7 +66,7 @@ export const HumanRow: FC<TProps> = withErrorBoundary(
           {/* Действия над персонажем */}
           <UnitActions unitId={id} />
         </ButtonsTd>
-      </StyledRow>
+      </ClickableTr>
     );
   }),
 );

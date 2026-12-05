@@ -1,6 +1,6 @@
 import { StringButton } from "baseComponents/StringButton";
 import { Text } from "baseComponents/Text";
-import { TitleText } from "commonComponents/TitleText";
+import { TitleText } from "baseComponents/TitleText";
 import { auraFragments } from "domain/AuraColor";
 import { TReference } from "domain/Reference";
 import { ComponentProps, FC } from "react";
@@ -14,12 +14,7 @@ interface TProps extends ComponentProps<typeof StringButton> {
 /**
  * Отображение текстовой кнопки с окном справки
  */
-export const Reference: FC<TProps> = ({
-  reference,
-  onClick,
-  children,
-  ...props
-}) => {
+export const Reference: FC<TProps> = ({ reference, onClick, children, ...props }) => {
   const { translate, translateRich } = useTranslate();
   return (
     <>
@@ -30,19 +25,13 @@ export const Reference: FC<TProps> = ({
           onClick={onClick}
           title={translate(`mentalDisorders.${reference.mentalDisorder}.title`)}
         >
-          <Text>
-            {translate(
-              `mentalDisorders.${reference.mentalDisorder}.description`,
-            )}
-          </Text>
+          <Text>{translate(`mentalDisorders.${reference.mentalDisorder}.description`)}</Text>
         </ButtonWindow>
       )}
 
       {/* Справка о силе дисциплины */}
       {reference.type === "disciplineLevel" && (
-        <DisciplineLevelReference reference={reference}>
-          {children}
-        </DisciplineLevelReference>
+        <DisciplineLevelReference reference={reference}>{children}</DisciplineLevelReference>
       )}
 
       {/* Справка о цветах ауры */}

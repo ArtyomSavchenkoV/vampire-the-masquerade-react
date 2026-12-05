@@ -5,8 +5,11 @@ export const useMainInfoSelector = (unitId: string) => {
   const unit = useUnitSelector(unitId);
   const calculatedGhoul = useCalculatedGhoulSelector(unitId);
 
+  if (!unit) {
+    throw new Error("selector error: data is null");
+  }
   if (!calculatedGhoul) {
-    throw new Error("useCalculatedGhoulSelector return null");
+    throw new Error("selector error: data is null");
   }
 
   const notes = unit.notes;
@@ -61,7 +64,7 @@ export const useDisciplinesSelector = (unitId: string) => {
   const calculatedGhoul = useCalculatedGhoulSelector(unitId);
 
   if (!calculatedGhoul) {
-    throw new Error("useCalculatedGhoulSelector return null");
+    throw new Error("selector error: data is null");
   }
 
   const disciplines = calculatedGhoul.disciplines;

@@ -4,8 +4,8 @@ import { TextArea } from "baseComponents/TextArea";
 import useTranslate from "services/translate/useTranslate";
 import { useActions } from "store/selectors";
 import { MainInfoLayout } from "../common/MainInfoLayout";
-import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
-import { TitleText } from "commonComponents/TitleText";
+import { CardSectionTitle } from "baseComponents/CardSectionTitle";
+import { TitleText } from "baseComponents/TitleText";
 import { getGhoulHealthLevel } from "domain/ghoul/Health";
 import { getHealthLevelTranslateKey } from "domain/Health";
 import { joinStrings } from "utils/string/joinStrings";
@@ -14,7 +14,7 @@ import { DamageUnit } from "components/DamageUnit";
 import { Divider } from "baseComponents/Divider";
 import { Wounds } from "../common/Wounds";
 import { ghoulHealthLevels } from "data/ghoulHealthLevels";
-import { withErrorBoundary } from "commonComponents/hoc/withErrorBoundary";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
 interface TProps {
   unitId: string;
@@ -54,9 +54,9 @@ export const MainInfo: FC<TProps> = withErrorBoundary(({ unitId }) => {
             )}
           </TitleText>
           {/* Раны */}
-          <DetailsSectionTitle>
+          <CardSectionTitle>
             {translate("details.wounds")}
-          </DetailsSectionTitle>
+          </CardSectionTitle>
           {data.bodyWounds && (
             <Wounds wounds={data.bodyWounds} healthLevels={healthLevels} />
           )}
@@ -81,9 +81,9 @@ export const MainInfo: FC<TProps> = withErrorBoundary(({ unitId }) => {
       effects={
         <>
           {/* Действующие состояния */}
-          <DetailsSectionTitle>
+          <CardSectionTitle>
             {translate("details.states")}
-          </DetailsSectionTitle>
+          </CardSectionTitle>
         </>
       }
       social={
@@ -116,16 +116,16 @@ export const MainInfo: FC<TProps> = withErrorBoundary(({ unitId }) => {
       meritsAndFlaws={
         <>
           {/* Достоинства */}
-          <DetailsSectionTitle>
+          <CardSectionTitle>
             {translate("details.merits")}
-          </DetailsSectionTitle>
+          </CardSectionTitle>
           {data.merits.map((merit) => (
             <div key={merit}>{translate(`merits.${merit}`)}</div>
           ))}
           {/* Недостатки */}
-          <DetailsSectionTitle>
+          <CardSectionTitle>
             {translate("details.flaws")}
-          </DetailsSectionTitle>
+          </CardSectionTitle>
           {data.flaws.map((flaw) => (
             <div key={flaw}>{translate(`flaws.${flaw}`)}</div>
           ))}
@@ -134,9 +134,9 @@ export const MainInfo: FC<TProps> = withErrorBoundary(({ unitId }) => {
       notes={
         <>
           {/* Заметки */}
-          <DetailsSectionTitle>
+          <CardSectionTitle>
             {translate("details.notes")}
-          </DetailsSectionTitle>
+          </CardSectionTitle>
           <TextArea
             value={data.notes}
             onChange={(ev) => editNotes(unitId, ev.target.value)}

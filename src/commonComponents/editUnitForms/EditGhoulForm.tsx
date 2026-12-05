@@ -1,29 +1,17 @@
 import { Input } from "baseComponents/Input";
 import { Select } from "baseComponents/Select";
 import { ArrayEditor } from "./common/ArrayEditor";
-import { DetailsSectionTitle } from "commonComponents/DetailsSectionTitle";
+import { CardSectionTitle } from "baseComponents/CardSectionTitle";
 import { GhoulLayout } from "./common/GhoulLayout";
 import { PartialObjectEditor } from "./common/PartialObjectEditor";
-import { PositiveNumberInput } from "commonComponents/PositiveNumberInput";
+import { PositiveNumberInput } from "baseComponents/PositiveNumberInput";
 import { TitleText } from "./common/TitleText";
 import { merits, flaws } from "data/meritsAndFlaws";
-import {
-  AbilityName,
-  BaseAbilityLevel,
-  baseAbilityLevels,
-} from "domain/Abilities";
-import {
-  AttributeName,
-  BaseAttributeLevel,
-  baseAttributeLevels,
-} from "domain/Attributes";
+import { AbilityName, BaseAbilityLevel, baseAbilityLevels } from "domain/Abilities";
+import { AttributeName, BaseAttributeLevel, baseAttributeLevels } from "domain/Attributes";
 import { backgroundLevels, backgroundNames } from "domain/Backgrounds";
 import { woundTypes } from "domain/Wound";
-import {
-  disciplineLevels,
-  DisciplineName,
-  disciplineNames,
-} from "domain/Discipline";
+import { disciplineLevels, DisciplineName, disciplineNames } from "domain/Discipline";
 import { humanityOrPathRatings } from "domain/HumanityOrPathRating";
 import { aggregateModifiers } from "domain/ghoul/CalculatedGhoul";
 import { getGhoulHealthLevel } from "domain/ghoul/Health";
@@ -38,7 +26,7 @@ import { willpowerLevels } from "domain/Willpower";
 import { FC, HTMLAttributes } from "react";
 import useTranslate from "services/translate/useTranslate";
 import { getDefinedEntries } from "utils/object/getDefinedEntries";
-import { WithoutBorderSelect } from "commonComponents/WithoutBorderSelect";
+import { WithoutBorderSelect } from "baseComponents/WithoutBorderSelect";
 import { NameTitleText } from "./common/NameTitleText";
 import { NameInput } from "./common/NameInput";
 import { getHealthLevelTranslateKey } from "domain/Health";
@@ -56,10 +44,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
   const { translate } = useTranslate();
   const attributesMaxLimit = aggregateModifiers(ghoul).attributesMaxLimit;
 
-  const attributeChangeHandler = (
-    name: AttributeName,
-    value: BaseAttributeLevel,
-  ) => {
+  const attributeChangeHandler = (name: AttributeName, value: BaseAttributeLevel) => {
     onChange({
       ...ghoul,
       attributes: { ...ghoul.attributes, [name]: value },
@@ -73,20 +58,14 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
     });
   };
 
-  const mentalStabilityHandler = (
-    name: MentalStability,
-    value: MentalStabilityLevel,
-  ) => {
+  const mentalStabilityHandler = (name: MentalStability, value: MentalStabilityLevel) => {
     onChange({
       ...ghoul,
       mentalStability: { ...ghoul.mentalStability, [name]: value },
     });
   };
 
-  const bodyWounds = completeHealthEvents(
-    ghoul.bodyWounds,
-    ghoul.resourcesHistory.health,
-  );
+  const bodyWounds = completeHealthEvents(ghoul.bodyWounds, ghoul.resourcesHistory.health);
 
   const healthLevel = getGhoulHealthLevel(bodyWounds);
 
@@ -106,9 +85,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
         <NameTitleText title={translate("fields.player")}>
           <NameInput
             value={ghoul.player ?? ""}
-            onChange={(ev) =>
-              onChange({ ...ghoul, player: ev.target.value || null })
-            }
+            onChange={(ev) => onChange({ ...ghoul, player: ev.target.value || null })}
           />
         </NameTitleText>
       }
@@ -117,9 +94,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
         <TitleText title={translate("fields.chronicle")}>
           <Input
             value={ghoul.chronicle ?? ""}
-            onChange={(ev) =>
-              onChange({ ...ghoul, chronicle: ev.target.value || null })
-            }
+            onChange={(ev) => onChange({ ...ghoul, chronicle: ev.target.value || null })}
           />
         </TitleText>
       }
@@ -136,9 +111,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
           <TitleText title={translate("fields.demeanor")}>
             <Input
               value={ghoul.demeanor}
-              onChange={(ev) =>
-                onChange({ ...ghoul, demeanor: ev.target.value })
-              }
+              onChange={(ev) => onChange({ ...ghoul, demeanor: ev.target.value })}
             />
           </TitleText>
           {/* Амплуа */}
@@ -156,9 +129,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
           <TitleText title={translate("fields.domitor")}>
             <Input
               value={ghoul.domitor ?? ""}
-              onChange={(ev) =>
-                onChange({ ...ghoul, domitor: ev.target.value || null })
-              }
+              onChange={(ev) => onChange({ ...ghoul, domitor: ev.target.value || null })}
             />
           </TitleText>
         </>
@@ -166,9 +137,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
       physical={
         <>
           {/* Физические */}
-          <DetailsSectionTitle>
-            {translate("createUnit.physical")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.physical")}</CardSectionTitle>
           {/* Сила */}
           <TitleText title={translate("attributes.strength")}>
             {attributesMaxLimit?.strength === 0 && 0}
@@ -219,9 +188,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
       social={
         <>
           {/* Социальные */}
-          <DetailsSectionTitle>
-            {translate("createUnit.social")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.social")}</CardSectionTitle>
           {/* Обаяние */}
           <TitleText title={translate("attributes.charisma")}>
             {attributesMaxLimit?.charisma === 0 && 0}
@@ -247,9 +214,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
                   name: translate(`parametersEditLevels.${value}`),
                 }))}
                 value={ghoul.attributes.manipulation}
-                onChange={(value) =>
-                  attributeChangeHandler("manipulation", value)
-                }
+                onChange={(value) => attributeChangeHandler("manipulation", value)}
                 disabled={attributesMaxLimit?.manipulation === 0}
               />
             )}
@@ -264,9 +229,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
                   name: translate(`parametersEditLevels.${value}`),
                 }))}
                 value={ghoul.attributes.appearance}
-                onChange={(value) =>
-                  attributeChangeHandler("appearance", value)
-                }
+                onChange={(value) => attributeChangeHandler("appearance", value)}
               />
             )}
           </TitleText>
@@ -275,9 +238,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
       mental={
         <>
           {/* Ментальные */}
-          <DetailsSectionTitle>
-            {translate("createUnit.mental")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.mental")}</CardSectionTitle>
           {/* Восприятие */}
           <TitleText title={translate("attributes.perception")}>
             {attributesMaxLimit?.perception === 0 && 0}
@@ -288,9 +249,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
                   name: translate(`parametersEditLevels.${value}`),
                 }))}
                 value={ghoul.attributes.perception}
-                onChange={(value) =>
-                  attributeChangeHandler("perception", value)
-                }
+                onChange={(value) => attributeChangeHandler("perception", value)}
               />
             )}
           </TitleText>
@@ -304,9 +263,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
                   name: translate(`parametersEditLevels.${value}`),
                 }))}
                 value={ghoul.attributes.intelligence}
-                onChange={(value) =>
-                  attributeChangeHandler("intelligence", value)
-                }
+                onChange={(value) => attributeChangeHandler("intelligence", value)}
               />
             )}
           </TitleText>
@@ -329,9 +286,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
       talents={
         <>
           {/* Таланты */}
-          <DetailsSectionTitle>
-            {translate("createUnit.talents")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.talents")}</CardSectionTitle>
           {/* Атлетика */}
           <TitleText title={translate("abilities.athletics")}>
             <WithoutBorderSelect
@@ -447,9 +402,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
       skills={
         <>
           {/* Навыки */}
-          <DetailsSectionTitle>
-            {translate("createUnit.skills")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.skills")}</CardSectionTitle>
           {/* Вождение */}
           <TitleText title={translate("abilities.drive")}>
             <WithoutBorderSelect
@@ -565,9 +518,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
       knowledges={
         <>
           {/* Знания */}
-          <DetailsSectionTitle>
-            {translate("createUnit.knowledges")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.knowledges")}</CardSectionTitle>
           {/* Гуманитарные науки */}
           <TitleText title={translate("abilities.academics")}>
             <WithoutBorderSelect
@@ -683,9 +634,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
       disciplines={
         <>
           {/* Дисциплины */}
-          <DetailsSectionTitle>
-            {translate("fields.disciplines")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("fields.disciplines")}</CardSectionTitle>
           <TitleText title={translate("disciplines.potence.name")}>
             <WithoutBorderSelect
               options={disciplineLevels.map((value) => ({
@@ -705,9 +654,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
             />
           </TitleText>
           {/* Обретённые дисциплины */}
-          <DetailsSectionTitle>
-            {translate("fields.acquiredDisciplines")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("fields.acquiredDisciplines")}</CardSectionTitle>
           <PartialObjectEditor
             object={ghoul.acquiredDisciplines}
             onChange={(disciplines) =>
@@ -718,9 +665,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
             }
             options={disciplineNames
               .filter(
-                (
-                  discipline,
-                ): discipline is Exclude<DisciplineName, "potence"> =>
+                (discipline): discipline is Exclude<DisciplineName, "potence"> =>
                   discipline !== "potence",
               )
               .map((value) => ({
@@ -738,9 +683,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
       backgrounds={
         <>
           {/* Факты биографии */}
-          <DetailsSectionTitle>
-            {translate("createUnit.backgrounds")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.backgrounds")}</CardSectionTitle>
           <PartialObjectEditor
             object={ghoul.backgrounds}
             onChange={(backgrounds) => onChange({ ...ghoul, backgrounds })}
@@ -759,9 +702,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
       mentalStability={
         <>
           {/* Добродетели */}
-          <DetailsSectionTitle>
-            {translate("createUnit.mentalStability")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.mentalStability")}</CardSectionTitle>
           {/* Совесть/решимость" */}
           <TitleText title={translate("mentalStability.morality")}>
             <WithoutBorderSelect
@@ -800,9 +741,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
       meritsAndFlaws={
         <>
           {/* Достоинства */}
-          <DetailsSectionTitle>
-            {translate("createUnit.merits")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.merits")}</CardSectionTitle>
           <ArrayEditor
             array={ghoul.merits}
             onChange={(merits) =>
@@ -811,18 +750,16 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
                 merits,
               })
             }
-            options={getDefinedEntries(
-              merits as Record<MeritName, MeritsAndFlawsData>,
-            ).map(({ key }) => ({
-              value: key,
-              name: translate(`merits.${key}`),
-            }))}
+            options={getDefinedEntries(merits as Record<MeritName, MeritsAndFlawsData>).map(
+              ({ key }) => ({
+                value: key,
+                name: translate(`merits.${key}`),
+              }),
+            )}
             addTitle={translate("editMeritsAndFlaws.addMerit")}
           />
           {/* Недостатки */}
-          <DetailsSectionTitle>
-            {translate("createUnit.flaws")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.flaws")}</CardSectionTitle>
           <ArrayEditor
             array={ghoul.flaws}
             onChange={(flaws) =>
@@ -831,12 +768,12 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
                 flaws,
               })
             }
-            options={getDefinedEntries(
-              flaws as Record<FlawName, MeritsAndFlawsData>,
-            ).map(({ key }) => ({
-              value: key,
-              name: translate(`flaws.${key}`),
-            }))}
+            options={getDefinedEntries(flaws as Record<FlawName, MeritsAndFlawsData>).map(
+              ({ key }) => ({
+                value: key,
+                name: translate(`flaws.${key}`),
+              }),
+            )}
             addTitle={translate("editMeritsAndFlaws.addFlaw")}
           />
         </>
@@ -844,16 +781,12 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
       centerBottom={
         <>
           {/* Человечность/Путь */}
-          <DetailsSectionTitle>
-            {translate("createUnit.humanityOrPathRating")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.humanityOrPathRating")}</CardSectionTitle>
           <TitleText title={translate("fields.humanityOrPathRating")}>
             <Select
               value={ghoul.humanityOrPathRating}
               options={humanityOrPathRatings}
-              onChange={(humanityOrPathRating) =>
-                onChange({ ...ghoul, humanityOrPathRating })
-              }
+              onChange={(humanityOrPathRating) => onChange({ ...ghoul, humanityOrPathRating })}
             />
           </TitleText>
 
@@ -861,15 +794,11 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
           <TitleText title={translate("fields.pillar")}>
             <Input
               value={ghoul.pillar ?? ""}
-              onChange={(ev) =>
-                onChange({ ...ghoul, pillar: ev.target.value || null })
-              }
+              onChange={(ev) => onChange({ ...ghoul, pillar: ev.target.value || null })}
             />
           </TitleText>
           {/* Воля */}
-          <DetailsSectionTitle>
-            {translate("fields.willpower")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("fields.willpower")}</CardSectionTitle>
           <NumberCheckboxesInput
             value={ghoul.willpower}
             max={ghoul.maxWillpower}
@@ -884,18 +813,13 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
                 onChange({
                   ...ghoul,
                   maxWillpower,
-                  willpower:
-                    ghoul.willpower > maxWillpower
-                      ? maxWillpower
-                      : ghoul.willpower,
+                  willpower: ghoul.willpower > maxWillpower ? maxWillpower : ghoul.willpower,
                 })
               }
             />
           </TitleText>
           {/* Запас крови */}
-          <DetailsSectionTitle>
-            {translate("fields.bloodPool")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("fields.bloodPool")}</CardSectionTitle>
           {/* Макс/предел */}
           <TitleText title={translate("fields.maxBloodPool")}>
             <PositiveNumberInput
@@ -904,10 +828,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
                 onChange({
                   ...ghoul,
                   maxBloodPool,
-                  bloodPool:
-                    ghoul.bloodPool > maxBloodPool
-                      ? maxBloodPool
-                      : ghoul.bloodPool,
+                  bloodPool: ghoul.bloodPool > maxBloodPool ? maxBloodPool : ghoul.bloodPool,
                 })
               }
             />
@@ -918,10 +839,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
             onChange={(bloodPool) =>
               onChange({
                 ...ghoul,
-                bloodPool:
-                  bloodPool > ghoul.maxBloodPool
-                    ? ghoul.maxBloodPool
-                    : bloodPool,
+                bloodPool: bloodPool > ghoul.maxBloodPool ? ghoul.maxBloodPool : bloodPool,
               })
             }
           />
@@ -930,9 +848,9 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
       health={
         <>
           {/* Здоровье */}
-          <DetailsSectionTitle>
+          <CardSectionTitle>
             {`${translate("createUnit.health")}: ${MAX_HEALTH - bodyWounds.length}/${MAX_HEALTH}`}
-          </DetailsSectionTitle>
+          </CardSectionTitle>
           {/* Уровень здоровья */}
           <Info>
             {`${translate(
@@ -940,9 +858,7 @@ export const EditGhoulForm: FC<TProps> = ({ ghoul, onChange, ...props }) => {
             )}${healthLevel.modifiers?.commonDiceBonus ? ` (${healthLevel.modifiers.commonDiceBonus})` : ""}`}
           </Info>
           {/* Раны */}
-          <DetailsSectionTitle>
-            {translate("createUnit.wounds")}
-          </DetailsSectionTitle>
+          <CardSectionTitle>{translate("createUnit.wounds")}</CardSectionTitle>
           <ArrayEditor
             array={bodyWounds}
             onChange={(bodyWounds) =>

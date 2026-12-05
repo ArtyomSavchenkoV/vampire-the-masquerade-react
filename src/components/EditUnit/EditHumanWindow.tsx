@@ -3,28 +3,26 @@ import { DialogWindow } from "baseComponents/DialogWindow";
 import { ComponentProps, FC, memo, useState } from "react";
 import useTranslate from "services/translate/useTranslate";
 import { EditHumanForm } from "commonComponents/editUnitForms/EditHumanForm";
-import { useActions, useHumanSelector } from "store/selectors";
-import { initialHuman } from "data/initialHuman";
+import { useActions } from "store/selectors";
 import { Human } from "domain/human/Human";
+import { useEditHumanWindowSelector } from "./selectors";
+import { withErrorBoundary } from "baseComponents/hoc/withErrorBoundary";
 
-interface TProps extends Omit<
-  ComponentProps<typeof Button>,
-  "onClick" | "children"
-> {
+interface TProps extends Omit<ComponentProps<typeof Button>, "onClick" | "children"> {
   humanId: string;
   onClose: () => void;
   onSuccess: () => void;
 }
 
-export const EditHumanWindow: FC<TProps> = memo(
-  ({ humanId, onClose, onSuccess }) => {
+export const EditHumanWindow: FC<TProps> = withErrorBoundary(
+  memo(({ humanId, onClose, onSuccess }) => {
     const { translate } = useTranslate();
 
     const { editHuman } = useActions();
-    const human = useHumanSelector(humanId) || initialHuman;
+    const data = useEditHumanWindowSelector(humanId);
 
     // Данные форм
-    const [form, setForm] = useState<Human>(human);
+    const [form, setForm] = useState<Human>(data.unit);
 
     return (
       <DialogWindow
@@ -35,16 +33,16 @@ export const EditHumanWindow: FC<TProps> = memo(
           onSuccess();
         }}
         onCancel={() => {
-          setForm(human);
+          setForm(data.unit);
           onClose();
         }}
         onClose={() => {
-          setForm(human);
+          setForm(data.unit);
           onClose();
         }}
       >
         <EditHumanForm human={form} onChange={setForm} />
       </DialogWindow>
     );
-  },
+  }),
 );
