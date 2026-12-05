@@ -2,7 +2,13 @@ name: Deploy prod
 
 on:
   push:
-    tags: [ '*' ]        # сработает на любой тег вида 1.0.0
+    tags: [ '*' ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Тег для деплоя, например 5.0.2'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -16,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
