@@ -7,7 +7,6 @@ import { GhoulDetails } from "./GhoulDetails";
 import { Header } from "./common/Header";
 import { PADDING as PANEL_PADDING, Panel } from "./common/Panel";
 import { useActions } from "store/selectors";
-import { joinStrings } from "utils/string/joinStrings";
 import { Tab } from "baseComponents/Tab";
 import useTranslate from "services/translate/useTranslate";
 import styled from "@emotion/styled";
@@ -53,32 +52,20 @@ export const Details: FC<TProps> = () => {
         <Panel open>
           <Header
             unitId={unitId}
-            title={joinStrings(
-              " ",
-              unitName ? unitName : null,
-              unitPlayer ? `(${unitPlayer})` : null,
-            )}
+            name={unitName}
+            player={unitPlayer}
             type={unitType && translate(`unitTypes.${unitType}`)}
             onClose={() => selectUnit(null)}
             tabs={
               <>
-                <Tab
-                  isSelected={tab === "main_info"}
-                  onClick={() => setTab("main_info")}
-                >
+                <Tab isSelected={tab === "main_info"} onClick={() => setTab("main_info")}>
                   {translate("details.tabs.main_info")}
                 </Tab>
-                <Tab
-                  isSelected={tab === "extended_info"}
-                  onClick={() => setTab("extended_info")}
-                >
+                <Tab isSelected={tab === "extended_info"} onClick={() => setTab("extended_info")}>
                   {translate("details.tabs.extended_info")}
                 </Tab>
                 {(unitType === "kindred" || unitType === "ghoul") && (
-                  <Tab
-                    isSelected={tab === "disciplines"}
-                    onClick={() => setTab("disciplines")}
-                  >
+                  <Tab isSelected={tab === "disciplines"} onClick={() => setTab("disciplines")}>
                     {translate("details.tabs.disciplines")}
                   </Tab>
                 )}
@@ -86,14 +73,10 @@ export const Details: FC<TProps> = () => {
             }
           />
           <Content>
-            {unitType === "kindred" && (
-              <KindredDetails unitId={unitId} tab={tab} />
-            )}
+            {unitType === "kindred" && <KindredDetails unitId={unitId} tab={tab} />}
             {unitType === "ghoul" && <GhoulDetails unitId={unitId} tab={tab} />}
             {unitType === "human" && <HumanDetails unitId={unitId} tab={tab} />}
-            {unitType === "creature" && (
-              <CreatureDetails unitId={unitId} tab={tab} />
-            )}
+            {unitType === "creature" && <CreatureDetails unitId={unitId} tab={tab} />}
           </Content>
         </Panel>
       )}
