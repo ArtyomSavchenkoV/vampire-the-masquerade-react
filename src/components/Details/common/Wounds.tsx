@@ -1,9 +1,5 @@
 import styled from "@emotion/styled";
-import {
-  HealthLevelData,
-  HealthLevelName,
-  Wounds as TWounds,
-} from "domain/Health";
+import { HealthLevelData, HealthLevelName, Wounds as TWounds } from "domain/Health";
 import { useGetElementFontSize } from "hooks/useGetElementFontSize";
 import { useOnElementResize } from "hooks/useOnElementResize";
 import { AggravatedIcon } from "icons/AggravatedIcon";
@@ -44,21 +40,14 @@ interface TProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   healthLevels: Readonly<HealthLevelData[]>;
   align?: "left" | "center" | "right";
 }
-export const Wounds: FC<TProps> = ({
-  wounds,
-  healthLevels,
-  align = "center",
-  ...props
-}) => {
+export const Wounds: FC<TProps> = ({ wounds, healthLevels, align = "center", ...props }) => {
   const ref = useRef<HTMLDivElement>(null);
   const getElementFontSize = useGetElementFontSize(ref);
   const [isSmallElement, setIsSmallElement] = useState(false);
   useOnElementResize({
     elementRef: ref,
     onResize: (size) =>
-      setIsSmallElement(
-        size.width < getElementFontSize() * TEN_ELEMS + GAP * (TEN_ELEMS - 1),
-      ),
+      setIsSmallElement(size.width < getElementFontSize() * TEN_ELEMS + GAP * (TEN_ELEMS - 1)),
   });
 
   const woundsLevels = healthLevels
@@ -81,9 +70,7 @@ export const Wounds: FC<TProps> = ({
             <Colored key={j} healthLevelName={option.healthLevelName}>
               {(option.wound === "bashing" && <BashingIcon />) ||
                 (option.wound === "lethal" && <LethalIcon />) ||
-                (option.wound === "aggravated" && <AggravatedIcon />) || (
-                  <HitBoxIcon />
-                )}
+                (option.wound === "aggravated" && <AggravatedIcon />) || <HitBoxIcon />}
             </Colored>
           ))}
         </Row>
