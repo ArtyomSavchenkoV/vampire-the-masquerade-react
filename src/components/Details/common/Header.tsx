@@ -8,25 +8,19 @@ import { FC, ReactNode } from "react";
 const Root = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
 `;
 
 const Title = styled.div`
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
   margin-right: 50px;
-  flex-wrap: wrap;
-`;
-
-const Name = styled.div`
   font-size: 2em;
 `;
 
-const Buttons = styled.div`
+const SubTitle = styled.div`
   display: flex;
   gap: 12px;
+  align-items: center;
 `;
 
 const CloseButton = styled(Button)`
@@ -42,26 +36,26 @@ const CloseButton = styled(Button)`
 
 interface TProps {
   unitId: string;
-  title: ReactNode;
+  name: ReactNode;
+  player: ReactNode;
   type: ReactNode;
   tabs: ReactNode;
   onClose: () => void;
 }
 
-export const Header: FC<TProps> = ({ unitId, title, type, tabs, onClose }) => {
+export const Header: FC<TProps> = ({ unitId, name, player, type, tabs, onClose }) => {
   return (
     <Root>
-      <Title>
-        <Name>{title}</Name>
-        <Buttons>
-          {/* Изменить персонажа */}
-          <EditUnit unitId={unitId} />
-          {/* Удалить персонажа */}
-          <DeleteUnit unitId={unitId} />
-        </Buttons>
-      </Title>
+      <Title>{name}</Title>
       <CloseButton onClick={onClose}>x</CloseButton>
-      {type}
+      <SubTitle>
+        {/* Изменить персонажа */}
+        <EditUnit unitId={unitId} />
+        {/* Удалить персонажа */}
+        <DeleteUnit unitId={unitId} />
+        {type}
+        {player ? ` (${player})` : null}
+      </SubTitle>
       <Tabs>{tabs}</Tabs>
     </Root>
   );
