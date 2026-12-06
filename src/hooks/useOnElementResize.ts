@@ -17,17 +17,21 @@ export const useOnElementResize = <Element extends HTMLElement>({
 }: {
   elementRef: RefObject<Element | null>;
   onResize: (size: ElementSize) => void;
-}): void => {
+}): boolean => {
   const [element, setElement] = useState<Element | null>(elementRef.current);
+  const [isInitialSizeGot, setIsInitialSizeGot] = useState(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (elementRef.current && elementRef.current !== element) {
       setElement(elementRef.current);
+      setIsInitialSizeGot(false);
     }
   });
 
   const callbackRef = useRef(onResize);
-  callbackRef.current = onResize;
+  useEffect(() => {
+    callbackRef.current = onResize;
+  });
 
   useEffect(() => {
     if (!element) {
@@ -47,6 +51,7 @@ export const useOnElementResize = <Element extends HTMLElement>({
         state.isNewSize = true;
       } else {
         callbackRef.current(size);
+        setIsInitialSizeGot(true);
         state = {
           intervalId: setInterval(() => {
             if (state) {
@@ -66,11 +71,13 @@ export const useOnElementResize = <Element extends HTMLElement>({
     };
 
     const observer = new ResizeObserver(handler);
-    observer.observe(element);
+    observer.observe(element, { box: "border-box" });
 
     return () => {
       clearInterval(state?.intervalId);
       observer.disconnect();
     };
   }, [element]);
+
+  return isInitialSizeGot;
 };
