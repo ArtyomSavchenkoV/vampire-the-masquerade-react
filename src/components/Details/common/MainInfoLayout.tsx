@@ -3,11 +3,15 @@ import { Card } from "baseComponents/Card";
 import { useOnElementResize } from "hooks/useOnElementResize";
 import { FC, ReactNode, useRef, useState } from "react";
 
-const Root = styled.div(`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;    
-`);
+const Root = styled.div<{ isInitialSizeGot: boolean }>(
+  ({ isInitialSizeGot }) => `
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    opacity: ${isInitialSizeGot ? 1 : 0};
+    transition: opacity 0.55s ease-in-out;
+  `,
+);
 
 const Actions = styled.div(`
   font-size: 1.5em;
@@ -66,14 +70,14 @@ export const MainInfoLayout: FC<TProps> = ({
   notes,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [isSmallElement, setisSmallElement] = useState(false);
-  useOnElementResize({
+  const [isSmallElement, setIsSmallElement] = useState(false);
+  const isInitialSizeGot = useOnElementResize({
     elementRef: ref,
-    onResize: (size) => setisSmallElement(size.width < 600),
+    onResize: (size) => setIsSmallElement(size.width < 600),
   });
 
   return (
-    <Root ref={ref}>
+    <Root ref={ref} isInitialSizeGot={isInitialSizeGot}>
       <Actions>{actions}</Actions>
       <List>{notes}</List>
       <Columns isSmallElement={isSmallElement}>

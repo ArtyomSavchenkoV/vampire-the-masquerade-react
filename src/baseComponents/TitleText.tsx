@@ -14,8 +14,7 @@ const Root = styled.div<{
     ? {}
     : {
         display: "grid",
-        gridTemplateColumns:
-          gridTemplateColumnsOnNormal || "minmax(5em, 1fr) 1fr",
+        gridTemplateColumns: gridTemplateColumnsOnNormal || "minmax(5em, 1fr) 1fr",
       }),
 }));
 
@@ -54,9 +53,7 @@ export const TitleText: FC<IProps> = withErrorBoundary(
     useOnElementResize({
       elementRef: ref,
       onResize: (size) => {
-        setIsSmallElement(
-          size.width < (smallSizeEm ?? 12) * getElementFontSize(),
-        );
+        setIsSmallElement(size.width < (smallSizeEm ?? 12) * getElementFontSize());
       },
     });
 

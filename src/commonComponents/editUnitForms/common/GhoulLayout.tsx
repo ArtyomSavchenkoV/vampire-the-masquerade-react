@@ -4,28 +4,28 @@ import { Divider } from "baseComponents/Divider";
 import { useOnElementResize } from "hooks/useOnElementResize";
 import { FC, HTMLAttributes, ReactNode, useRef, useState } from "react";
 
-const Page = styled.div`
-  width: 1000px;
-  max-width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-`;
-const Section = styled.div<{ isSmallElement: boolean }>(
-  ({ isSmallElement }) => ({
-    display: "flex",
-    gap: 16,
-    ...(isSmallElement ? { width: "100%", flexDirection: "column" } : {}),
-  }),
+const Page = styled.div<{ isInitialSizeGot: boolean }>(
+  ({ isInitialSizeGot }) => `
+    width: 1000px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    opacity: ${isInitialSizeGot ? 1 : 0};
+    transition: opacity 0.55s ease-in-out;
+  `,
 );
-const List = styled(Card)<{ isSmallElement: boolean }>(
-  ({ isSmallElement }) => ({
-    display: "flex",
-    gap: 8,
-    flexDirection: "column",
-    ...(isSmallElement ? {} : { width: "100%" }),
-  }),
-);
+const Section = styled.div<{ isSmallElement: boolean }>(({ isSmallElement }) => ({
+  display: "flex",
+  gap: 16,
+  ...(isSmallElement ? { width: "100%", flexDirection: "column" } : {}),
+}));
+const List = styled(Card)<{ isSmallElement: boolean }>(({ isSmallElement }) => ({
+  display: "flex",
+  gap: 8,
+  flexDirection: "column",
+  ...(isSmallElement ? {} : { width: "100%" }),
+}));
 
 interface TProps extends HTMLAttributes<HTMLDivElement> {
   name: ReactNode;
@@ -72,13 +72,13 @@ export const GhoulLayout: FC<TProps> = ({
   ...props
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [isSmallElement, setisSmallElement] = useState(false);
-  useOnElementResize({
+  const [isSmallElement, setIsSmallElement] = useState(false);
+  const isInitialSizeGot = useOnElementResize({
     elementRef: ref,
-    onResize: (size) => setisSmallElement(size.width < 600),
+    onResize: (size) => setIsSmallElement(size.width < 600),
   });
   return (
-    <Page ref={ref} {...props}>
+    <Page ref={ref} isInitialSizeGot={isInitialSizeGot} {...props}>
       <Section isSmallElement={isSmallElement}>
         <List isSmallElement={isSmallElement}>
           {name}

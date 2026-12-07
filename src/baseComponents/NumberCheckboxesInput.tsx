@@ -26,19 +26,14 @@ const Row = styled.div<{ align: "left" | "center" | "right" }>(
 const DefaultStyledCheckbox = styled(Checkbox)`
   padding: 1px;
 `;
-export function createStyledCheckbox<T extends React.ComponentType<any>>(
-  Component: T,
-) {
+export function createStyledCheckbox<T extends React.ComponentType<any>>(Component: T) {
   // Поэксперементировать, это не должно создавать бесконечно стили при каждом запуске
   return styled(Component)`
     padding: 1px;
   `;
 }
 
-interface TProps extends Omit<
-  HTMLAttributes<HTMLDivElement>,
-  "children" | "value" | "onChange"
-> {
+interface TProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "value" | "onChange"> {
   value: number;
   max: number;
   onChange: (value: number) => void;
