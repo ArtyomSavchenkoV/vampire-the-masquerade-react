@@ -1,26 +1,11 @@
 import { State } from "store/types";
 import { initialState } from "store/initialState";
 import { SavedData as SavedData0 } from "domain/savedDataVersions/0";
-import {
-  migrateFrom0To1,
-  SavedData as SavedData1,
-} from "domain/savedDataVersions/1";
-import {
-  migrateFrom1To2,
-  SavedData as SavedData2,
-} from "domain/savedDataVersions/2";
-import {
-  migrateFrom2To3,
-  SavedData as SavedData3,
-} from "domain/savedDataVersions/3";
-import {
-  migrateFrom3To4,
-  SavedData as SavedData4,
-} from "domain/savedDataVersions/4";
-import {
-  migrateFrom4To5,
-  SavedData as SavedData5,
-} from "domain/savedDataVersions/5";
+import { migrateFrom0To1, SavedData as SavedData1 } from "domain/savedDataVersions/1";
+import { migrateFrom1To2, SavedData as SavedData2 } from "domain/savedDataVersions/2";
+import { migrateFrom2To3, SavedData as SavedData3 } from "domain/savedDataVersions/3";
+import { migrateFrom3To4, SavedData as SavedData4 } from "domain/savedDataVersions/4";
+import { migrateFrom4To5, SavedData as SavedData5 } from "domain/savedDataVersions/5";
 
 /**
  * Миграторы версий сохранённых данных.
@@ -74,7 +59,7 @@ type SupportedVersion = keyof typeof dataMigrators;
 /*
  * Текущая версия
  */
-const currentVersion: SupportedVersion = "5";
+export const currentVersion: SupportedVersion = "5";
 
 /**
  * Функция сериализации актуального стора в формат сохранения.
