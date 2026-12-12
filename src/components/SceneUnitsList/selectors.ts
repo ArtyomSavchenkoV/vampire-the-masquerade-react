@@ -205,7 +205,7 @@ export const useCreatureRowSelector = (id: string) => {
   const isIncapacitated = getCreatureHealthLevel(
     calculatedCreature.healthLevels,
     calculatedCreature.bodyWounds,
-  );
+  ).isIncapacitated;
   const name = calculatedCreature.name;
   const player = calculatedCreature.player;
   const role = calculatedCreature.role;
