@@ -1,4 +1,4 @@
-import { State } from "store/types";
+import { TState } from "store/types";
 import { initialState } from "store/initialState";
 import { SavedData as SavedData0 } from "domain/savedDataVersions/0";
 import { migrateFrom0To1, SavedData as SavedData1 } from "domain/savedDataVersions/1";
@@ -6,6 +6,7 @@ import { migrateFrom1To2, SavedData as SavedData2 } from "domain/savedDataVersio
 import { migrateFrom2To3, SavedData as SavedData3 } from "domain/savedDataVersions/3";
 import { migrateFrom3To4, SavedData as SavedData4 } from "domain/savedDataVersions/4";
 import { migrateFrom4To5, SavedData as SavedData5 } from "domain/savedDataVersions/5";
+import { migrateFrom5To6, TSavedData as TSavedData6 } from "domain/savedDataVersions/6";
 
 /**
  * Миграторы версий сохранённых данных.
@@ -13,40 +14,46 @@ import { migrateFrom4To5, SavedData as SavedData5 } from "domain/savedDataVersio
  */
 export const dataMigrators = {
   "0": {
-    toStore: (savedData: SavedData0): State =>
+    toStore: (savedData: SavedData0): TState =>
       dataMigrators["1"].toStore(migrateFrom0To1(savedData)),
     serializeToSave: null, // Старые версии не могут быть сохранены
   },
   "1": {
-    toStore: (savedData: SavedData1): State =>
+    toStore: (savedData: SavedData1): TState =>
       dataMigrators["2"].toStore(migrateFrom1To2(savedData)),
     serializeToSave: null, // Старые версии не могут быть сохранены
   },
   "2": {
-    toStore: (savedData: SavedData2): State =>
+    toStore: (savedData: SavedData2): TState =>
       dataMigrators["3"].toStore(migrateFrom2To3(savedData)),
     serializeToSave: null, // Старые версии не могут быть сохранены
   },
   "3": {
-    toStore: (savedData: SavedData3): State =>
+    toStore: (savedData: SavedData3): TState =>
       dataMigrators["4"].toStore(migrateFrom3To4(savedData)),
     serializeToSave: null, // Старые версии не могут быть сохранены
   },
   "4": {
-    toStore: (savedData: SavedData4): State =>
+    toStore: (savedData: SavedData4): TState =>
       dataMigrators["5"].toStore(migrateFrom4To5(savedData)),
     serializeToSave: null, // Старые версии не могут быть сохранены
   },
   "5": {
-    toStore: ({ version: _, ...savedData }: SavedData5): State => {
+    toStore: (savedData: SavedData5): TState =>
+      dataMigrators["6"].toStore(migrateFrom5To6(savedData)),
+    serializeToSave: null, // Старые версии не могут быть сохранены
+  },
+  "6": {
+    toStore: ({ version: _, ...savedData }: TSavedData6): TState => {
       return {
         ...initialState,
         ...savedData,
       };
     },
-    serializeToSave: (state: State): SavedData5 => ({
-      version: 5,
+    serializeToSave: (state: TState): TSavedData6 => ({
+      version: 6,
       units: state.units,
+      groups: state.groups,
     }),
   },
 } as const;
@@ -59,7 +66,7 @@ type SupportedVersion = keyof typeof dataMigrators;
 /*
  * Текущая версия
  */
-export const currentVersion: SupportedVersion = "5";
+export const currentVersion: SupportedVersion = "6";
 
 /**
  * Функция сериализации актуального стора в формат сохранения.
@@ -70,9 +77,17 @@ export const serializeToSave = dataMigrators[currentVersion].serializeToSave;
 /**
  * Функция сериализации данных из сохранения в актуальный стор.
  */
-export const serializeFromSave = (data: any) => {
+export const serializeFromSave = (data: any): TState => {
   const dataVersion = detectVersion(data);
-  return dataMigrators[dataVersion].toStore(data);
+  const migratedData = dataMigrators[dataVersion].toStore(data);
+  return {
+    ...migratedData,
+    unitsFilter: {
+      ...migratedData.unitsFilter,
+      // Задаём фильтрам начальное значение: без групп (null) и все группы
+      groups: [null, ...migratedData.groups],
+    },
+  };
 };
 
 /**

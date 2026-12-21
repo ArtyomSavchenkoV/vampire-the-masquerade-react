@@ -38,9 +38,7 @@ const Body = styled.div<{ finished: boolean }>(
   ({ finished, theme }) => `
   padding: 8px;
   background-color: ${theme.palette.background};
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  ${theme.styles.largeGrid}
   min-width: 150px;
   overflow: auto;
   ${finished ? "border-radius: 0 0 4px 4px;" : ""}
@@ -56,12 +54,10 @@ const Buttons = styled.div`
   border-radius: 0 0 4px 4px;
 `;
 
-const StyledButton = styled(Button)<{ isVisible: boolean }>(
-  ({ isVisible }) => ({
-    width: "100%",
-    ...(isVisible ? {} : { visibility: "hidden" }),
-  }),
-);
+const StyledButton = styled(Button)<{ isVisible: boolean }>(({ isVisible }) => ({
+  width: "100%",
+  ...(isVisible ? {} : { visibility: "hidden" }),
+}));
 
 interface TProps {
   title: ReactNode;

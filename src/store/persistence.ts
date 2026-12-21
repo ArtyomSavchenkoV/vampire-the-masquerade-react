@@ -1,5 +1,5 @@
 import type { PersistOptions, PersistStorage } from "zustand/middleware";
-import type { Store, State } from "./types";
+import type { Store, TState } from "./types";
 import type { TLocalStorageKey } from "localStorage";
 import { serializeToSave, serializeFromSave } from "services/dataMigration/migrators";
 import { useStorageErrorStore } from "store/storageErrorStore";
@@ -24,9 +24,9 @@ export const getStorageErrorMessage = (kind: "read" | "write", error: unknown): 
     : "Не удалось сохранить данные";
 };
 
-type PersistedState = State;
+type TPersistedState = TState;
 
-const persistStorage: PersistStorage<PersistedState> = {
+const persistStorage: PersistStorage<TPersistedState> = {
   getItem: (name) => {
     const raw = localStorage.getItem(name);
     if (raw === null) return null;
@@ -62,7 +62,7 @@ const persistStorage: PersistStorage<PersistedState> = {
   },
 };
 
-export const persistOptions: PersistOptions<Store, PersistedState> = {
+export const persistOptions: PersistOptions<Store, TPersistedState> = {
   name: STORAGE_KEY,
   version: STORAGE_VERSION,
   storage: persistStorage,

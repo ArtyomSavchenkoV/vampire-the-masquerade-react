@@ -8,4 +8,5 @@ declare module "@emotion/react" {
 interface DefaultThemeExt {
   themeName: Theme["themeName"];
   palette: Theme["palette"];
+  styles: Theme["styles"];
 }

@@ -8,12 +8,40 @@ import { clanNames } from "domain/Clan";
 import { UnitType, unitTypes } from "domain/UnitType";
 import { FC, useState } from "react";
 import useTranslate from "services/translate/useTranslate";
-import { useActions, useUnitsFilterSelector } from "store/selectors";
+import { useActions } from "store/selectors";
+import { useFilterSelector } from "./selectors";
 
 const Content = styled.div`
   display: flex;
+  gap: 8px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto;
+`;
+
+const AndDivider = styled.div`
+  max-height: 100%;
+  display: flex;
   flex-direction: column;
   gap: 8px;
+  align-items: center;
+`;
+
+const VerticalDivider = styled.div`
+  width: 1px;
+  height: 100%;
+  background: ${({ theme }) => theme.palette.divider};
+  margin: 0 calc((1em - 1px) / 2);
+`;
+
+const FiltersBlock = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 100%;
+  max-width: 100%;
+  overflow: auto;
 `;
 
 const Group = styled.div`
@@ -29,8 +57,13 @@ interface TProps {}
 export const Filter: FC<TProps> = () => {
   const { translate } = useTranslate();
   const [open, setOpen] = useState(false);
-  const filter = useUnitsFilterSelector();
+  const { filter, groups } = useFilterSelector();
   const { setUnitsFilter } = useActions();
+
+  const selectedGroups =
+    (filter.groups.length === [...groups, null].length && "checked") ||
+    (filter.groups.length === 0 && "unchecked") ||
+    "indeterminate";
 
   const availableUnitTypes = unitTypes.filter(
     (type): type is Exclude<UnitType, "kindred"> => type !== "kindred",
@@ -52,15 +85,14 @@ export const Filter: FC<TProps> = () => {
     (filter.unitsTypes.length === availableUnitTypes.length &&
       selectedClans === "checked" &&
       "checked") ||
-    (filter.unitsTypes.length === 0 &&
-      selectedClans === "unchecked" &&
-      "unchecked") ||
+    (filter.unitsTypes.length === 0 && selectedClans === "unchecked" && "unchecked") ||
     "indeterminate";
 
   const changeSelectedUnitsHandler = (value: "checked" | "unchecked") => {
     setUnitsFilter({
       unitsTypes: value === "checked" ? [...availableUnitTypes] : [],
       clans: value === "checked" ? [...clanNames] : [],
+      groups: filter.groups,
     });
   };
 
@@ -69,7 +101,7 @@ export const Filter: FC<TProps> = () => {
       {/* Кнопка */}
       <Button onClick={() => setOpen(true)}>
         {translate("allUnitsList.filter")}
-        {selectedUnits !== "checked" && " ( ! )"}
+        {(selectedUnits !== "checked" || selectedGroups !== "checked") && " ( ! )"}
       </Button>
 
       {/* Окно */}
@@ -77,71 +109,138 @@ export const Filter: FC<TProps> = () => {
         <DialogWindow
           title={translate("allUnitsList.filter")}
           onClose={() => setOpen(false)}
-          size="sm"
+          size="md"
         >
           <Content>
-            <IndeterminateCheckbox
-              value={selectedUnits}
-              onChange={changeSelectedUnitsHandler}
-            >
-              {translate("allUnitsList.filterTotal")}
-            </IndeterminateCheckbox>
-            <Group>
-              {availableUnitTypes.map((type) => (
+            {/* Фильтр по группам участников */}
+            <FiltersBlock>
+              <IndeterminateCheckbox
+                value={selectedGroups}
+                onChange={(value) => {
+                  if (value === "checked") {
+                    setUnitsFilter({
+                      ...filter,
+                      groups: [...groups, null],
+                    });
+                  } else {
+                    setUnitsFilter({
+                      ...filter,
+                      groups: [],
+                    });
+                  }
+                }}
+              >
+                {translate("allUnitsList.filterUnitGroupsTotal")}
+              </IndeterminateCheckbox>
+              <Group>
                 <Checkbox
-                  key={type}
                   onChange={() => {
-                    if (filter.unitsTypes.includes(type)) {
+                    if (filter.groups.includes(null)) {
                       setUnitsFilter({
                         ...filter,
-                        unitsTypes: filter.unitsTypes.filter(
-                          (filterUnitType) => filterUnitType !== type,
-                        ),
+                        groups: filter.groups.filter((filterGroup) => filterGroup !== null),
                       });
                     } else {
                       setUnitsFilter({
                         ...filter,
-                        unitsTypes: [...filter.unitsTypes, type],
+                        groups: [...filter.groups, null],
                       });
                     }
                   }}
-                  checked={filter.unitsTypes.includes(type)}
+                  checked={filter.groups.includes(null)}
                 >
-                  {translate(`unitTypes.${type}`)}
+                  {translate("allUnitsList.filterWithoutGroup")}
                 </Checkbox>
-              ))}
-              <IndeterminateCheckbox
-                value={selectedClans}
-                onChange={changeSelectedClansHandler}
-              >
-                {translate("unitTypes.kindred")}
-              </IndeterminateCheckbox>
-              <Group>
-                {clanNames.map((clanName) => (
+                {groups.map((group) => (
                   <Checkbox
-                    key={clanName}
+                    key={group}
                     onChange={() => {
-                      if (filter.clans.includes(clanName)) {
+                      if (filter.groups.includes(group)) {
                         setUnitsFilter({
                           ...filter,
-                          clans: filter.clans.filter(
-                            (filterClanName) => filterClanName !== clanName,
+                          groups: filter.groups.filter((filterGroup) => filterGroup !== group),
+                        });
+                      } else {
+                        setUnitsFilter({
+                          ...filter,
+                          groups: [...filter.groups, group],
+                        });
+                      }
+                    }}
+                    checked={filter.groups.includes(group)}
+                  >
+                    {group}
+                  </Checkbox>
+                ))}
+              </Group>
+            </FiltersBlock>
+
+            {/* Разделитель-подсказка "и" */}
+            <AndDivider>
+              <VerticalDivider />
+              {translate("allUnitsList.filterAnd")}
+              <VerticalDivider />
+            </AndDivider>
+
+            {/* Фильтр по типам участников */}
+            <FiltersBlock>
+              <IndeterminateCheckbox value={selectedUnits} onChange={changeSelectedUnitsHandler}>
+                {translate("allUnitsList.filterUnitTypesTotal")}
+              </IndeterminateCheckbox>
+              <Group>
+                {availableUnitTypes.map((type) => (
+                  <Checkbox
+                    key={type}
+                    onChange={() => {
+                      if (filter.unitsTypes.includes(type)) {
+                        setUnitsFilter({
+                          ...filter,
+                          unitsTypes: filter.unitsTypes.filter(
+                            (filterUnitType) => filterUnitType !== type,
                           ),
                         });
                       } else {
                         setUnitsFilter({
                           ...filter,
-                          clans: [...filter.clans, clanName],
+                          unitsTypes: [...filter.unitsTypes, type],
                         });
                       }
                     }}
-                    checked={filter.clans.includes(clanName)}
+                    checked={filter.unitsTypes.includes(type)}
                   >
-                    {translate(`clanes.${clanName}.name`)}
+                    {translate(`unitTypes.${type}`)}
                   </Checkbox>
                 ))}
+                <IndeterminateCheckbox value={selectedClans} onChange={changeSelectedClansHandler}>
+                  {translate("unitTypes.kindred")}
+                </IndeterminateCheckbox>
+                <Group>
+                  {clanNames.map((clanName) => (
+                    <Checkbox
+                      key={clanName}
+                      onChange={() => {
+                        if (filter.clans.includes(clanName)) {
+                          setUnitsFilter({
+                            ...filter,
+                            clans: filter.clans.filter(
+                              (filterClanName) => filterClanName !== clanName,
+                            ),
+                          });
+                        } else {
+                          setUnitsFilter({
+                            ...filter,
+                            clans: [...filter.clans, clanName],
+                          });
+                        }
+                      }}
+                      checked={filter.clans.includes(clanName)}
+                    >
+                      {translate(`clanes.${clanName}.name`)}
+                    </Checkbox>
+                  ))}
+                </Group>
               </Group>
-            </Group>
+            </FiltersBlock>
           </Content>
         </DialogWindow>
       </Dialog>

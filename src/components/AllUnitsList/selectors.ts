@@ -6,8 +6,23 @@ import {
   useCalculatedKindredSelector,
   useUnitSelector,
   useFilteredUnitsSelector,
+  useUnitsFilterSelector,
+  useGroupsSelector,
 } from "store/selectors";
 import { useStore } from "store/store";
+
+export const useFilterSelector = () => {
+  const filter = useUnitsFilterSelector();
+  const groups = useGroupsSelector();
+
+  return useMemo(
+    () => ({
+      filter,
+      groups,
+    }),
+    [filter, groups],
+  );
+};
 
 export const useAllUnitsSelector = () => {
   const units = useFilteredUnitsSelector();
