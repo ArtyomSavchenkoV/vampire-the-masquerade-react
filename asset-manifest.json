@@ -1,0 +1,10 @@
+{
+  "files": {
+    "main.js": "/vampire-the-masquerade-react/static/js/main.aac0dcb0.js",
+    "index.html": "/vampire-the-masquerade-react/index.html",
+    "main.aac0dcb0.js.map": "/vampire-the-masquerade-react/static/js/main.aac0dcb0.js.map"
+  },
+  "entrypoints": [
+    "static/js/main.aac0dcb0.js"
+  ]
+}
