@@ -14,4 +14,19 @@ export const styles = {
     flex-direction: column;
     gap: 4px;
   `,
+  largeRowGrid: `
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+  `,
+  mediumRowGrid: `
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+  `,
+  smallRowGrid: `
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+  `,
 } as const;

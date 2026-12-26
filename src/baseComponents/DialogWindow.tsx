@@ -38,7 +38,7 @@ const Body = styled.div<{ finished: boolean }>(
   ({ finished, theme }) => `
   padding: 8px;
   background-color: ${theme.palette.background};
-  ${theme.styles.largeGrid}
+  ${theme.styles.mediumGrid}
   min-width: 150px;
   overflow: auto;
   ${finished ? "border-radius: 0 0 4px 4px;" : ""}

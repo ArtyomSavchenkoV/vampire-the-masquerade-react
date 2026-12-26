@@ -61,6 +61,7 @@ export const useKindredRowSelector = (id: string) => {
   const name = calculatedKindred.name;
   const player = calculatedKindred.player;
   const role = calculatedKindred.role;
+  const groups = unit.groups;
   const clanName = calculatedKindred.clan.clanName;
   const willpower = calculatedKindred.willpower;
   const bloodPool = calculatedKindred.bloodPool;
@@ -74,6 +75,7 @@ export const useKindredRowSelector = (id: string) => {
       name,
       player,
       role,
+      groups,
       clanName,
       willpower,
       bloodPool,
@@ -86,6 +88,7 @@ export const useKindredRowSelector = (id: string) => {
     name,
     player,
     role,
+    groups,
     clanName,
     willpower,
     bloodPool,
@@ -112,6 +115,7 @@ export const useGhoulRowSelector = (id: string) => {
   const name = calculatedGhoul.name;
   const player = calculatedGhoul.player;
   const role = calculatedGhoul.role;
+  const groups = unit.groups;
   const willpower = calculatedGhoul.willpower;
   const bloodPool = calculatedGhoul.bloodPool;
   const bodyWounds = calculatedGhoul.bodyWounds;
@@ -124,12 +128,13 @@ export const useGhoulRowSelector = (id: string) => {
       name,
       player,
       role,
+      groups,
       willpower,
       bloodPool,
       bodyWounds,
       notes,
     };
-  }, [isSelected, isOnScene, name, player, role, willpower, bloodPool, bodyWounds, notes]);
+  }, [isSelected, isOnScene, name, player, role, groups, willpower, bloodPool, bodyWounds, notes]);
 };
 
 export const useHumanRowSelector = (id: string) => {
@@ -150,6 +155,7 @@ export const useHumanRowSelector = (id: string) => {
   const name = calculatedHuman.name;
   const player = calculatedHuman.player;
   const role = calculatedHuman.role;
+  const groups = unit.groups;
   const willpower = calculatedHuman.willpower;
   const bodyWounds = calculatedHuman.bodyWounds;
   const maxHealth = calculatedHuman.healthLevels.length - 1;
@@ -162,12 +168,13 @@ export const useHumanRowSelector = (id: string) => {
       name,
       player,
       role,
+      groups,
       willpower,
       bodyWounds,
       maxHealth,
       notes,
     };
-  }, [isSelected, isOnScene, name, player, role, willpower, bodyWounds, maxHealth, notes]);
+  }, [isSelected, isOnScene, name, player, role, groups, willpower, bodyWounds, maxHealth, notes]);
 };
 
 export const useCreatureRowSelector = (id: string) => {
@@ -188,6 +195,7 @@ export const useCreatureRowSelector = (id: string) => {
   const name = calculatedCreature.name;
   const player = calculatedCreature.player;
   const role = calculatedCreature.role;
+  const groups = unit.groups;
   const animalSpecies = calculatedCreature.animalSpecies;
   const willpower = calculatedCreature.willpower;
   const bodyWounds = calculatedCreature.bodyWounds;
@@ -201,6 +209,7 @@ export const useCreatureRowSelector = (id: string) => {
       name,
       player,
       role,
+      groups,
       animalSpecies,
       willpower,
       bodyWounds,
@@ -213,6 +222,7 @@ export const useCreatureRowSelector = (id: string) => {
     name,
     player,
     role,
+    groups,
     animalSpecies,
     willpower,
     bodyWounds,
