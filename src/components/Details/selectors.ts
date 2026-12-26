@@ -8,8 +8,9 @@ export const useDetailsSelector = () => {
   const unitType = unit?.type;
   const unitName = unit?.unit.name;
   const unitPlayer = unit?.unit.player;
+  const groups = unit?.groups;
   return useMemo(
-    () => ({ unitId: selectedUnitId, unitType, unitName, unitPlayer }),
-    [selectedUnitId, unitType, unitName, unitPlayer],
+    () => ({ unitId: selectedUnitId, unitType, unitName, unitPlayer, groups }),
+    [selectedUnitId, unitType, unitName, unitPlayer, groups],
   );
 };

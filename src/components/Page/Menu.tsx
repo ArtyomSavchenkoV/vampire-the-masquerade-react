@@ -13,18 +13,43 @@ import { OpenIcon } from "icons/OpenIcon";
 import { serializeFromSave } from "services/dataMigration/migrators";
 import { SaveIcon } from "icons/SaveIcon";
 import styled from "@emotion/styled";
+import { DialogButton } from "baseComponents/DialogButton";
+import { Groups } from "commonComponents/Groups";
+
+const gridAreas = {
+  openFileButton: "openFileButton",
+  saveFileButton: "saveFileButton",
+  toggleThemeButton: "toggleThemeButton",
+  groupsButton: "groupsButton",
+};
 
 const Root = styled.div({
   fontSize: "1.5em",
-  display: "flex",
+  display: "grid",
   gap: "0.5em",
-  justifyContent: "center",
-  flexWrap: "wrap",
-  "&>*": {
-    width: "2em",
-    height: "2em",
-  },
+  gridTemplateColumns: "repeat(3, 1fr)",
+  gridAutoRows: "2em",
+  gridTemplateAreas: `
+    "${gridAreas.openFileButton} ${gridAreas.saveFileButton} ${gridAreas.toggleThemeButton}"
+    "${gridAreas.groupsButton} ${gridAreas.groupsButton} ${gridAreas.groupsButton}"
+  `,
 });
+
+const StyledOpenFileButton = styled(OpenFileButton)`
+  grid-area: ${gridAreas.openFileButton};
+`;
+
+const StyledSaveFileButton = styled(SaveFileButton)`
+  grid-area: ${gridAreas.saveFileButton};
+`;
+
+const StyledToggleThemeButton = styled(IconButton)`
+  grid-area: ${gridAreas.toggleThemeButton};
+`;
+
+const StyledGroupsButton = styled(DialogButton)`
+  grid-area: ${gridAreas.groupsButton};
+`;
 
 interface TProps extends Omit<ComponentProps<typeof IconButton>, "children"> {}
 export const Menu: FC<TProps> = withErrorBoundary(({ onClick, ...props }) => {
@@ -48,7 +73,7 @@ export const Menu: FC<TProps> = withErrorBoundary(({ onClick, ...props }) => {
         <DialogWindow size="sm" onClose={() => setOpen(false)} title={translate("menu.title")}>
           <Root>
             {/* открыть */}
-            <OpenFileButton
+            <StyledOpenFileButton
               onFileOpen={(content) => {
                 if (typeof content === "string") {
                   const data = JSON.parse(content);
@@ -59,15 +84,25 @@ export const Menu: FC<TProps> = withErrorBoundary(({ onClick, ...props }) => {
               }}
             >
               <OpenIcon />
-            </OpenFileButton>
+            </StyledOpenFileButton>
 
             {/* Сохранить */}
-            <SaveFileButton>
+            <StyledSaveFileButton>
               <SaveIcon />
-            </SaveFileButton>
+            </StyledSaveFileButton>
 
             {/* Переключатель варианта палитры темы */}
-            <IconButton onClick={toggleTheme}>{themeName === "light" ? "☀️" : "🌙"}</IconButton>
+            <StyledToggleThemeButton onClick={toggleTheme}>
+              {themeName === "light" ? "☀️" : "🌙"}
+            </StyledToggleThemeButton>
+
+            {/* Группы */}
+            <StyledGroupsButton
+              title={translate("groups.manageGroups")}
+              buttonContent={translate("groups.manageGroups")}
+            >
+              <Groups />
+            </StyledGroupsButton>
           </Root>
         </DialogWindow>
       </Dialog>

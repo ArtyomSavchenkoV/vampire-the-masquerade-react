@@ -1,9 +1,14 @@
 import styled from "@emotion/styled";
 import { Button } from "baseComponents/Button";
+import { DialogButton } from "baseComponents/DialogButton";
+import { IconButton } from "baseComponents/IconButton";
 import { Tabs } from "baseComponents/Tabs";
 import { DeleteUnit } from "components/DeleteUnit";
 import { EditUnit } from "components/EditUnit";
+import { MenuIcon } from "icons/MenuIcon";
 import { FC, ReactNode } from "react";
+import useTranslate from "services/translate/useTranslate";
+import { EditGroups } from "./EditGroups";
 
 const Root = styled.div`
   display: flex;
@@ -21,6 +26,7 @@ const SubTitle = styled.div`
   display: flex;
   gap: 12px;
   align-items: center;
+  flex-wrap: wrap;
 `;
 
 const CloseButton = styled(Button)`
@@ -39,22 +45,37 @@ interface TProps {
   name: ReactNode;
   player: ReactNode;
   type: ReactNode;
+  groups: ReactNode;
   tabs: ReactNode;
   onClose: () => void;
 }
 
-export const Header: FC<TProps> = ({ unitId, name, player, type, tabs, onClose }) => {
+export const Header: FC<TProps> = ({ unitId, name, player, type, groups, tabs, onClose }) => {
+  const { translate } = useTranslate();
   return (
     <Root>
       <Title>{name}</Title>
       <CloseButton onClick={onClose}>x</CloseButton>
       <SubTitle>
-        {/* Изменить персонажа */}
-        <EditUnit unitId={unitId} />
-        {/* Удалить персонажа */}
-        <DeleteUnit unitId={unitId} />
+        <DialogButton
+          title={`${translate("details.menu")} ${name}`}
+          buttonContent={<MenuIcon />}
+          ButtonComponent={IconButton}
+        >
+          {/* Изменить персонажа */}
+          <EditUnit unitId={unitId} />
+          {/* Удалить персонажа */}
+          <DeleteUnit unitId={unitId} />
+          <DialogButton
+            title={translate("details.editGroups")}
+            buttonContent={translate("details.editGroups")}
+          >
+            <EditGroups unitId={unitId} />
+          </DialogButton>
+        </DialogButton>
         {type}
         {player ? ` (${player})` : null}
+        {groups}
       </SubTitle>
       <Tabs>{tabs}</Tabs>
     </Root>

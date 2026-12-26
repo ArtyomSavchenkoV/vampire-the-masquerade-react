@@ -1,7 +1,7 @@
 import { RESOURCE_HISTORY_LENGTH_LIMIT } from "domain/ResourceHistory";
 import { initialState } from "./initialState";
 import { Actions } from "./types";
-import { State } from "./types";
+import { TState } from "./types";
 import { completeHealthEvents as completeKindredHealthEvents } from "domain/kindred/ResourcesHistory";
 import { completeHealthEvents as completeGhoulHealthEvents } from "domain/ghoul/ResourcesHistory";
 import { completeHealthEvents as completeHumanHealthEvents } from "domain/human/ResourcesHistory";
@@ -11,9 +11,7 @@ import { completeHealthEvents as completeCreatureHealthEvents } from "domain/cre
  * Фабрика экшенов для управления юнитами в сторе.
  * Возвращает набор методов для изменения состояния через Immer-draft.
  */
-export const createActions = (
-  set: (cb: State | ((draft: State) => void)) => void,
-): Actions => ({
+export const createActions = (set: (cb: TState | ((draft: TState) => void)) => void): Actions => ({
   /**
    * Сброс стора
    */
@@ -49,6 +47,57 @@ export const createActions = (
         draft.selectedUnitId = null;
       }
     }),
+
+  // Группы
+  /**
+   * Добавить группу
+   */
+  addGroup: (group) => {
+    set((draft) => {
+      draft.groups = Array.from(new Set([...draft.groups, group.trim()]));
+    });
+  },
+
+  /**
+   * Удалить группу
+   */
+  removeGroup: (group) => {
+    set((draft) => {
+      draft.groups = draft.groups.filter((g) => g !== group);
+      draft.unitsFilter.groups = draft.unitsFilter.groups.filter((g) => g !== group);
+      for (const entry of Object.values(draft.units)) {
+        entry.groups = entry.groups.filter((g) => g !== group);
+      }
+    });
+  },
+
+  /**
+   * Присоединить юнита к группе
+   */
+  joinToGroup: (unitId, group) => {
+    set((draft) => {
+      const entry = draft.units[unitId];
+      if (!entry) {
+        return;
+      }
+      if (!entry.groups.includes(group)) {
+        entry.groups.push(group);
+      }
+    });
+  },
+
+  /**
+   * Покинуть группу
+   */
+  leaveFromGroup: (unitId, group) => {
+    set((draft) => {
+      const entry = draft.units[unitId];
+      if (!entry) {
+        return;
+      }
+      entry.groups = entry.groups.filter((g) => g !== group);
+    });
+  },
 
   /**
    * Задать фильтр списка всех участников
@@ -128,10 +177,7 @@ export const createActions = (
       // Слияние старых событий в текущие ранения (по типу существа)
       if (legacyEvents.length > 0) {
         if (unit.type === "kindred") {
-          unit.unit.bodyWounds = completeKindredHealthEvents(
-            unit.unit.bodyWounds,
-            legacyEvents,
-          );
+          unit.unit.bodyWounds = completeKindredHealthEvents(unit.unit.bodyWounds, legacyEvents);
         } else if (unit.type === "ghoul") {
           unit.unit.bodyWounds = completeGhoulHealthEvents(
             unit.unit.bodyWounds,
@@ -204,9 +250,7 @@ export const createActions = (
         .filter((u) => u.initiative != null)
         .sort((a, b) => (b.initiative ?? 0) - (a.initiative ?? 0));
 
-      const withoutInitiative = draft.sceneUnits.filter(
-        (u) => u.initiative == null,
-      );
+      const withoutInitiative = draft.sceneUnits.filter((u) => u.initiative == null);
 
       draft.sceneUnits = [...withInitiative, ...withoutInitiative];
     });

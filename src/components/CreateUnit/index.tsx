@@ -76,6 +76,7 @@ export const CreateUnit: FC<TProps> = ({ onClose }) => {
             type: "kindred",
             unit: kindred,
             notes: "",
+            groups: [],
           });
           onClose();
           return;
@@ -85,6 +86,7 @@ export const CreateUnit: FC<TProps> = ({ onClose }) => {
             type: "ghoul",
             unit: ghoul,
             notes: "",
+            groups: [],
           });
           onClose();
           return;
@@ -94,6 +96,7 @@ export const CreateUnit: FC<TProps> = ({ onClose }) => {
             type: "human",
             unit: human,
             notes: "",
+            groups: [],
           });
           onClose();
           return;
@@ -103,6 +106,7 @@ export const CreateUnit: FC<TProps> = ({ onClose }) => {
             type: "creature",
             unit: creature,
             notes: "",
+            groups: [],
           });
           onClose();
           return;

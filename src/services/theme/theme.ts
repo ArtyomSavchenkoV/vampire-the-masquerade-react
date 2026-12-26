@@ -1,4 +1,5 @@
 import { darkPalette, lightPalette } from "styles/palette";
+import { styles } from "styles/styles";
 
 export type TPalette = {
   background: string;
@@ -29,10 +30,11 @@ export type TPalette = {
 
 export type TTheme = {
   palette: TPalette;
+  styles: typeof styles,
   themeName: "light" | "dark";
 };
 
 export const themes: Record<TTheme["themeName"], TTheme> = {
-  light: { themeName: "light", palette: lightPalette },
-  dark: { themeName: "dark", palette: darkPalette },
+  light: { themeName: "light", styles, palette: lightPalette },
+  dark: { themeName: "dark", styles, palette: darkPalette },
 };

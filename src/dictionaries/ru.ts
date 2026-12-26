@@ -709,7 +709,10 @@ export const ru = {
   },
   allUnitsList: {
     filter: "Фильтр",
-    filterTotal: "Все",
+    filterUnitGroupsTotal: "Все группы",
+    filterWithoutGroup: "Без групп",
+    filterUnitTypesTotal: "Все типы",
+    filterAnd: "и",
   },
   createUnit: {
     title: "Создать участника",
@@ -735,6 +738,12 @@ export const ru = {
     wounds: "Раны",
     healthLevels: "Настройка уровней здоровья",
   },
+  groups: {
+    manageGroups: "Управление группами",
+    deleteGroup: "Удалить группу",
+    deleteGroupAnswer:
+      'Вы действительно хотите удалить группу "{group}"? Группа так же удалится и у всех участников.',
+  },
   details: {
     notes: "Заметки",
     merits: "Достоинства",
@@ -744,6 +753,9 @@ export const ru = {
     healthLevel: "уровень здоровья",
     wounds: "Раны",
     states: "Действующие состояния",
+    editGroups: "Управление группами",
+    joinToGroup: "Присоединиться к группе",
+    menu: "Меню",
     tabs: {
       main_info: "Основная",
       extended_info: "Расширенная",

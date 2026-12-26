@@ -10,6 +10,7 @@ import { useActions } from "store/selectors";
 import { Tab } from "baseComponents/Tab";
 import useTranslate from "services/translate/useTranslate";
 import styled from "@emotion/styled";
+import { Tag } from "baseComponents/Tag";
 
 const BORDER = 4;
 const SHIFT = PANEL_PADDING - BORDER;
@@ -40,7 +41,7 @@ interface TProps {}
 export const Details: FC<TProps> = () => {
   const { translate } = useTranslate();
 
-  const { unitId, unitType, unitName, unitPlayer } = useDetailsSelector();
+  const { unitId, unitType, unitName, unitPlayer, groups } = useDetailsSelector();
 
   const [tab, setTab] = useState<TDetailsTab>("main_info");
 
@@ -55,6 +56,9 @@ export const Details: FC<TProps> = () => {
             name={unitName}
             player={unitPlayer}
             type={unitType && translate(`unitTypes.${unitType}`)}
+            groups={groups?.map((group) => (
+              <Tag key={group}>{group}</Tag>
+            ))}
             onClose={() => selectUnit(null)}
             tabs={
               <>
